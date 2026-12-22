@@ -58,7 +58,7 @@ h1{font-size:34px}
 .rep section>p+p{margin-top:10px}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.nums div{font-size:13.5px;line-height:1.4;color:var(--soft)}.nums b{display:block;font:900 30px/1.2 "Zen Maru Gothic",sans-serif;color:var(--ink)}
 .sw{display:block;width:44px;height:36px;border-radius:12px;border:1px solid #0002}
-.ends{display:flex;justify-content:space-between;font-size:13.5px;margin-top:4px}.strip{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:4px 0 12px;gap:1px;background:var(--line)}.strip i{flex:1}
+.ends{display:flex;justify-content:space-between;font-size:13.5px;margin-top:4px}.rep .fit{margin:0 30px 4px 139px}.strip{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:4px 0 12px;gap:1px;background:var(--line)}.strip i{flex:1}
 details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:8.6em 1fr 20px;gap:10px;align-items:center;min-height:48px;font-weight:700;font-size:15px}summary::-webkit-details-marker{display:none}
 summary::after{content:"+";text-align:center;font-weight:500}details[open] summary::after{content:"−"}
@@ -67,7 +67,7 @@ summary::after{content:"+";text-align:center;font-weight:500}details[open] summa
 .ten{margin-top:12px;padding:16px;border-radius:18px;background:#fff;border:1px solid var(--line)}.ten h3{font-size:17px}.ten p{font-size:15px;margin-top:6px}.ten .ask{font-weight:700}
 .ten .ev{font-size:13.5px;color:var(--soft)}
 .prf{display:grid;gap:10px;margin:14px 0}.prf>div{display:grid;grid-template-columns:8.6em 1fr;gap:10px;align-items:center;font-size:15px}.prf .m{height:16px;border-radius:8px;background:var(--field);overflow:hidden}.prf .m i{display:block;height:100%;background:var(--ink)}
-.pri{margin-top:14px}.pri b{display:block}.pri .bar{margin:4px 0 6px}
+.pri{margin-top:14px}.pri b{display:block}.pri .bar{margin:4px 0 0}.pri .ends{margin:2px 0 6px;color:var(--soft)}
 .pri .bar i{background:var(--ink);width:14px;margin-left:-7px;border-radius:7px}
 .hold{margin:0;padding:0;list-style:none;display:grid;gap:8px}.hold li{display:grid;grid-template-columns:18px 1fr;gap:10px;line-height:1.55}.hold i{width:18px;height:18px;border-radius:50%;margin-top:4px;border:1px solid #0003}
 .nick{font-size:30px!important;margin-top:2px}.form{text-wrap:balance;font-weight:700;margin-top:6px}
@@ -462,14 +462,14 @@ const TENSIONS = [
   [['juv+', '#care+'], '傷つけるのは嫌だが、少年法は廃止', 'いたわりが、罪を犯した子ではなく被害者に向いている。', '加害者の子どもに向けるいたわりは、どんな形ならありうるか。']
 ];
 
-/* 分野をまたいで見える、個人の中の原則 */
+/* 分野をまたいで見える、個人の中の原則。left / right は図の左右の端、dir は点数の正の向き（1＝右） */
 const PRINCIPLES = [
-  { n: '国家の力への信頼', hi: '国に大きな役割や権限を任せてよいと考える傾向', lo: '国の権限を小さく保とうとする傾向', q: ['defense+', 'market+', 'leader+', 'death+', 'rights+', 'welfare+', 'envreg+', 'disab+', 'surveil+', 'bigtech+', 'draft+', 'mynum+', 'juv+'] },
-  { n: '自己決定', hi: '本人のことは本人が決めるべきだと考える傾向', lo: '本人の選択よりも、社会が守る線を重んじる傾向', q: ['abort-', 'euth-', 'marriage-', 'indiv-', 'rights-', 'genome-', 'speak-', 'draft-', 'surveil-', 'expr-'] },
-  { n: '命の不可侵', hi: '理由があっても命を奪わないことを重んじる傾向', lo: '事情によっては命が失われることを受け入れる傾向', q: ['war-', 'death-', 'abort+', 'euth+', 'nuke-', 'dualuse+'] },
-  { n: '国境の外への開き', hi: '国境の外の人や国とも、利益や責任を分け合おうとする傾向', lo: '自国の範囲を守ることを優先する傾向', q: ['border-', 'aid-', 'trade-', 'un-', 'interv-', 'assim-', 'muslim-', 'natural-', 'orbit+'] },
-  { n: '負担と利益の平等', hi: '結果や負担を平等に近づけようとする傾向', lo: '差が生じることを受け入れ、効率や成果を重んじる傾向', q: ['redis+', 'welfare+', 'disab+', 'burden+', 'aid-', 'pay-', 'elect-', 'edu+', 'aa+', 'orbit+', 'reltax+', 'fire+'] },
-  { n: '変化への姿勢', hi: '受け継いだものを変えていこうとする傾向', lo: '受け継いだものを保とうとする傾向', q: ['trad-', 'doctrine-', 'marriage-', 'muslim-', 'genome-', 'indep+', 'emperor-', 'aa+', 'pc+'] }
+  { n: '国家の力への信頼', left: '国に任せない', right: '国に任せる', dir: 1, hi: '国に大きな役割や権限を任せてよいと考える傾向', lo: '国の権限を小さく保とうとする傾向', q: ['defense+', 'market+', 'leader+', 'death+', 'rights+', 'welfare+', 'envreg+', 'disab+', 'surveil+', 'bigtech+', 'draft+', 'mynum+', 'juv+'] },
+  { n: '自己決定', left: '本人が決める', right: '社会が線を守る', dir: -1, hi: '本人のことは本人が決めるべきだと考える傾向', lo: '本人の選択よりも、社会が守る線を重んじる傾向', q: ['abort-', 'euth-', 'marriage-', 'indiv-', 'rights-', 'genome-', 'speak-', 'draft-', 'surveil-', 'expr-'] },
+  { n: '命の不可侵', left: '命を奪わない', right: '事情により認める', dir: -1, hi: '理由があっても命を奪わないことを重んじる傾向', lo: '事情によっては命が失われることを受け入れる傾向', q: ['war-', 'death-', 'abort+', 'euth+', 'nuke-', 'dualuse+'] },
+  { n: '国境の外への開き', left: '外へ開く', right: '自国を優先', dir: -1, hi: '国境の外の人や国とも、利益や責任を分け合おうとする傾向', lo: '自国の範囲を守ることを優先する傾向', q: ['border-', 'aid-', 'trade-', 'un-', 'interv-', 'assim-', 'muslim-', 'natural-', 'orbit+'] },
+  { n: '負担と利益の平等', left: '平等に近づける', right: '差を受け入れる', dir: -1, hi: '結果や負担を平等に近づけようとする傾向', lo: '差が生じることを受け入れ、効率や成果を重んじる傾向', q: ['redis+', 'welfare+', 'disab+', 'burden+', 'aid-', 'pay-', 'elect-', 'edu+', 'aa+', 'orbit+', 'reltax+', 'fire+'] },
+  { n: '変化への姿勢', left: '変えていく', right: '受け継ぐ', dir: -1, hi: '受け継いだものを変えていこうとする傾向', lo: '受け継いだものを保とうとする傾向', q: ['trad-', 'doctrine-', 'marriage-', 'muslim-', 'genome-', 'indep+', 'emperor-', 'aa+', 'pc+'] }
 ];
 
 /* 日本の報道で「右」と呼ばれがちな側。ラベルの粗さを見せるためだけに使う */
@@ -526,6 +526,9 @@ const BIG = .34, MANY = 4.6;   // 大文字になる強さ／「矛盾が多い�
 
 // 右どうし・左どうしの定番の組み合わせは、誰にでも起きやすいので半分に数える（どちらの極にも偏らないように）
 const SIDE = {}; LETTERS.forEach(L => L.q.forEach(k => SIDE[k.slice(0, -1)] = k.endsWith('+') ? 1 : -1));
+// 図とボタンの左右：報道での慣用とタイプ判定から、各問の「右寄り」がまもる側(1)かひらく側(-1)かを決める。目安がない問いは 0
+RIGHTISH.forEach(k => { const id = k.slice(0, -1); if (!(id in SIDE)) SIDE[id] = k.endsWith('+') ? 1 : -1; });
+const sideOf = id => SIDE[id] || 0;
 const COMMON = TENSIONS.map(t => { const s = t[0].map(k => (SIDE[k.slice(0, -1)] || 0) * (k.endsWith('+') ? 1 : -1)); return s.every(x => x === 1) || s.every(x => x === -1); });
 
 function classify(cond) {
@@ -770,7 +773,7 @@ function paint() {
   show(`<div class="q"><div id="prog" aria-hidden="true">${seg}</div>
   <div class="top"><span>${name}</span><span>${at + 1} / ${list.length}</span></div>
   <h2>${q.t}</h2><p class="ctx">${q.c}</p>
-  <div class="pair">${at % 2 ? btn(-1) + btn(1) : btn(1) + btn(-1)}</div>
+  <div class="pair">${(X ? at % 2 : (sideOf(q.id) || 1) > 0) ? btn(-1) + btn(1) : btn(1) + btn(-1)}</div>
   <div id="ex"></div>
   <div class="row" id="alt"><button class="sub" data-v="0">どちらでもない</button><button class="sub" data-v="s">わからない・保留</button></div>
   <div class="top" id="nav"><button class="link" id="prev">${back ? '結果に戻る' : at || X ? '前の問いへ' : '表紙へ'}</button>${back ? '' : '<button class="link" id="mid">ここまでの結果を見る</button>'}</div></div>`, 'ask');
@@ -860,24 +863,27 @@ function report() {
   const eTop = E.top.filter(x => x[1] > E.top[0][1] - .01).map(x => x[0]), mTop = M.top.filter(x => x[1] > M.top[0][1] - .01).map(x => x[0]).slice(0, 2);
   const clash = { r: m => `よい結果のために「${m}」が損なわれる場面では、頭は賛成しても心が拒む、ということが起こりやすくなります。`, d: m => `原則を守った結果、「${m}」が損なわれる場面では、ルールの正しさを疑いたくなるはずです。`, v: m => `立派な人のふるまいを思い描くとき、「${m}」を大切にする人物像を、当然の手本にしているかもしれません。違う手本を持つ人とは、出発点から話がずれます。`, c: m => `身近な人への気持ちと「${m}」の感覚が同じ向きのときは迷いませんが、遠くの人にも同じように働くかは確かめる価値があります。` };
 
-  const bar = x => `<span class="bar" aria-hidden="true"><i style="right:50%;width:${x.A * 50}%;background:${sideCSS(x.g.id, 1)}"></i><i style="left:50%;width:${x.B * 50}%;background:${sideCSS(x.g.id, -1)}"></i></span>`;
+  // 右寄りの答えは右へ、左寄りの答えは左へ。1問ずつの色を、中央から外へ積む
+  const lean = id => { const d = val(id) * sideOf(id); return !val(id) ? '' : d ? `・${d > 0 ? '右寄り' : '左寄り'}` : '・右左の目安なし'; };
+  const bar = x => { const L = x.qs.map(q => ({ d: val(q.id) * sideOf(q.id), c: cssRGB(rgbOf(q, val(q.id) || 1)) })).filter(o => o.d).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)), at = { l: 50, r: 50 };
+    return `<span class="bar" aria-hidden="true">${L.map(o => { const k = o.d > 0 ? 'left' : 'right', e = o.d > 0 ? 'r' : 'l', w = Math.abs(o.d) * 50 / x.qs.length, h = `<i style="${k}:${at[e]}%;width:${w}%;background:${o.c}"></i>`; at[e] += w; return h; }).join('')}</span>`; };
   show(`<div class="rep">${T64 ? `<p class="note">あなたのタイプは</p>${tiles(T64.code, true)}<h1 class="nick">${T64.name}</h1><p class="form">${formula(T64)}</p>` : `<h1>${title}</h1><p class="note" style="margin-top:8px">タイプ名は、もう少し多くの問いに立場を示すと決まります。</p>`}
-  <div class="nums"><div><b>${pc(str)}%</b>主張の強さ</div><div><b>${A}<span style="font-size:17px"> 対 </span>${B}</b>まもる側とひらく側</div><div><b><span class="sw" style="background:${cssRGB(mix)}"></span></b>全色を混ぜた光。多いほど白い</div></div>
+  <div class="nums"><div><b>${pc(str)}%</b>主張の強さ</div><div><b>${B}<span style="font-size:17px"> 対 </span>${A}</b>ひらく側とまもる側</div><div><b><span class="sw" style="background:${cssRGB(mix)}"></span></b>全色を混ぜた光。多いほど白い</div></div>
   ${d < N ? `<p class="note" style="margin-top:12px">${d} / ${N}問に答えた時点の結果です。</p>` : ''}
   ${T64 ? typeCard(T64) : ''}
   <section><h2>あなたの考えの全体像</h2>${T64 ? `<p>${title}です。</p>` : ''}${sum.map(s => `<p>${s}</p>`).join('')}</section>
   ${T.length ? `<section><h2>考えがぶつかっている場所</h2><p>矛盾は間違いではありません。二つの答えの間に、まだ言葉にしていないあなたの基準が隠れています。</p>${T.slice(0, 5).map(ten).join('')}${T.length > 5 ? `<details style="margin-top:14px"><summary style="grid-template-columns:1fr 20px">ほかの${T.length - 5}か所も見る</summary>${T.slice(5).map(ten).join('')}</details>` : ''}</section>` : op.length > 11 ? `<section><h2>考えがぶつかっている場所</h2><p>用意した${TENSIONS.length}通りの組み合わせでは、目立つ矛盾は見つかりませんでした。考えが整理されているか、対立の片側だけに意見があるかのどちらかです。</p></section>` : ''}
-  <section><h2>分野をまたぐ、あなたの原則</h2><p>別々の問いへの答えを、共通する考え方で束ねました。</p>${P.map(x => x.few ? '' : `<div class="pri"><b>${x.p.n}</b><span class="bar" aria-hidden="true"><i style="left:${50 + x.m * 46}%"></i></span><p>${Math.abs(x.m) < .15 ? '場面によって両方の側に分かれ、一つの傾向にはまとまりません。' : (x.m > 0 ? x.p.hi : x.p.lo) + (x.agree > .7 ? 'があり、ほぼ一貫しています。' : 'がありますが、例外もあります。')}${x.odd.length && x.agree < .98 ? `${Math.abs(x.m) < .15 ? '分かれ目の一つは' : '例外は'}、${QUESTIONS[QI[x.odd[0].k]].t}についての「${stance(x.odd[0].k)}」です。` : ''}</p></div>`).join('') || '<p class="note">答えた問いが増えると表示されます。</p>'}</section>
+  <section><h2>分野をまたぐ、あなたの原則</h2><p>別々の問いへの答えを、共通する考え方で束ねました。</p>${P.map(x => x.few ? '' : `<div class="pri"><b>${x.p.n}</b><span class="bar" aria-hidden="true"><i style="left:${50 + x.m * x.p.dir * 46}%"></i></span><span class="ends"><span>${x.p.left}</span><span>${x.p.right}</span></span><p>${Math.abs(x.m) < .15 ? '場面によって両方の側に分かれ、一つの傾向にはまとまりません。' : (x.m > 0 ? x.p.hi : x.p.lo) + (x.agree > .7 ? 'があり、ほぼ一貫しています。' : 'がありますが、例外もあります。')}${x.odd.length && x.agree < .98 ? `${Math.abs(x.m) < .15 ? '分かれ目の一つは' : '例外は'}、${QUESTIONS[QI[x.odd[0].k]].t}についての「${stance(x.odd[0].k)}」です。` : ''}</p></div>`).join('') || '<p class="note">答えた問いが増えると表示されます。</p>'}</section>
   ${E.n ? `<section><h2>善悪を判断する論理（倫理）</h2>${prf(ETHICS.names, E)}${eTop.length > 2 ? '<p>一つの論理に頼らず、問題ごとに判断の基準を切り替えています。どんなときに切り替わるのかが、次に考える手がかりです。</p>' : eTop.map(k => `<p>${ETHICS.desc[k]}</p>`).join('')}${redo('eth')}</section>` : ''}
   ${M.n ? `<section><h2>理屈より先に働く感覚（道徳）</h2>${prf(MORALS.names, M)}<p>${mTop.map(k => `<strong>${MORALS.names[k]}</strong>は、${MORALS.desc[k]}です。`).join('')}${exv('z1') ? `あなたはこの感覚を、主に${MORALS.srcText[exv('z1') > 0 ? 'inherit' : 'choose']}だと考えています。` : ''}</p>${eTop.length && eTop.length < 3 ? `<p>${clash[eTop[0]](MORALS.names[mTop[0]])}</p>` : ''}${redo('mor')}</section>` : `<section><h2>倫理と道徳</h2><p>${EXTRA.length}問に答えると、判断の論理と受け継いだ感覚もわかります。</p><button class="main" id="toex">倫理と道徳の問いに答える</button></section>`}
   ${hold.length ? `<section><h2>「譲れない」と答えたこと</h2><ul class="hold">${hold.map(q => `<li><i style="background:${sideCSS(q.g, val(q.id))}"></i><span><b>${q.t}</b>　${stance(q.id).replace('（譲れない）', '')}</span></li>`).join('')}</ul></section>` : ''}
-  ${labS.length > 7 ? `<section><h2>「右派・左派」で塗りつぶすと</h2><p>日本の報道でよく使われる分け方を${RIGHTISH.length}問に当てはめると、右寄りが${R.length}個、左寄りが${Lf.length}個です。意見の強さも合わせると「${labR ? '右派' : '左派'}」と呼ばれるかもしれませんが、その一語で、${(labR ? Lf : R).length}個の反対向きの意見が見えなくなります。</p>
+  ${labS.length > 7 ? `<section><h2>「右派・左派」で塗りつぶすと</h2><p>日本の報道でよく使われる分け方を${RIGHTISH.length}問に当てはめると、左寄りが${Lf.length}個、右寄りが${R.length}個です。意見の強さも合わせると「${labR ? '右派' : '左派'}」と呼ばれるかもしれませんが、その一語で、${(labR ? Lf : R).length}個の反対向きの意見が見えなくなります。</p>
   <p class="note" style="margin-top:12px">二色のラベルで見たとき</p><p class="ends"><span>左寄り（薄い灰）</span><span>右寄り（濃い灰）</span></p><div class="strip" aria-hidden="true">${labS.map(o => `<i style="background:${o.v > 0 ? '#4c4860' : '#b3b1c4'}"></i>`).join('')}</div>
   <p class="note">同じ並びのまま、実際の色で見たとき</p><div class="strip" aria-hidden="true">${labS.map(o => `<i style="background:${cssRGB(tint(GI[QUESTIONS[QI[o.id]].g], val(o.id)))}"></i>`).join('')}</div></section>` : ''}
-  <section><h2>分野ごとの答え</h2><p class="note" style="margin-bottom:8px">左に伸びるほど「まもる・定める」、右に伸びるほど「ひらく・委ねる」側。開いて問いを押すと、答えを変えられます。</p>
-  ${gs.map(x => `<details><summary>${x.g.name}${bar(x)}</summary>${x.qs.map(q => `<button class="iss" data-id="${q.id}">${q.t}<small>${stance(q.id)}</small></button>`).join('')}</details>`).join('')}</section>
+  <section><h2>分野ごとの答え</h2><p class="note" style="margin-bottom:8px">報道などの慣用で、左寄りとされる答えは左へ、右寄りとされる答えは右へ伸びます。右左の目安がない問いは、図に入れていません。色は星の色と同じです。開いて問いを押すと、答えを変えられます。</p><p class="ends fit"><span>左寄り</span><span>右寄り</span></p>
+  ${gs.map(x => `<details><summary>${x.g.name}${bar(x)}</summary>${x.qs.map(q => `<button class="iss" data-id="${q.id}">${q.t}<small>${stance(q.id)}${lean(q.id)}</small></button>`).join('')}</details>`).join('')}</section>
   <section><button class="main" id="img" style="margin-top:0">星を画像にする</button><div class="row"><button class="sub" id="copy">レポートの文章をコピー</button>${d < N ? '<button class="sub" id="more">残りの問いに答える</button>' : ''}<button class="sub" id="home">表紙へ</button></div></section>
-  <section><h2>この診断の限界</h2><p class="note">学術的に検証された検査ではなく、自分に問い返すための道具です。「まもる」「ひらく」の割りふりや、どの組み合わせを矛盾とみなすか、どの型に分けるかには、作り手の判断が入っています。道徳の6分類は、社会心理学者ジョナサン・ハイトらの道徳基盤理論を参考にしました。解説の数値は2026年12月時点の<a href="https://www.nippon.com/ja/japan-data/h02327/">死刑の世論調査</a>、<a href="https://kumanichi.com/articles/2067044">同性婚訴訟</a>、<a href="https://news.web.nhk/newsweb/na/nd-20261212de90493">防衛費</a>の報道などによります。</p></section></div>`, 'report');
+  <section><h2>この診断の限界</h2><p class="note">学術的に検証された検査ではなく、自分に問い返すための道具です。「ひらく（委ねる）」「まもる（定める）」や右左の割りふり、どの組み合わせを矛盾とみなすか、どの型に分けるかには、作り手の判断が入っています。道徳の6分類は、社会心理学者ジョナサン・ハイトらの道徳基盤理論を参考にしました。解説の数値は2026年12月時点の<a href="https://www.nippon.com/ja/japan-data/h02327/">死刑の世論調査</a>、<a href="https://kumanichi.com/articles/2067044">同性婚訴訟</a>、<a href="https://news.web.nhk/newsweb/na/nd-20261212de90493">防衛費</a>の報道などによります。</p></section></div>`, 'report');
 
   sheet.querySelectorAll('.iss[data-x]').forEach(b => b.onclick = () => { back = true; S.x = +b.dataset.x; extra(); });
   sheet.querySelectorAll('.iss[data-id]').forEach(b => b.onclick = () => { back = true; S.i = ORDER.indexOf(b.dataset.id); ask(); });
