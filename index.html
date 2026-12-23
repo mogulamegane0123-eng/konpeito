@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>こんぺいとう座標</title>
-<meta name="claude:search" content="政治や思想についての60の二項対立と16の倫理・道徳の問いに答えると、立場と意見の強さが宇宙に浮かぶ金平糖のような立体になる診断ゲーム。選択肢ごとの利点・代償の解説、倫理観と道徳観の2択、4文字コードで表す64タイプ、自分の中の矛盾をまとめたレポート付き。スマホ向けの日本語アプリで、ポリティカルコンパスや価値観診断の立体版。">
+<meta name="claude:search" content="政治や思想についての60の二項対立と16の倫理・道徳の問いに答えると、立場と意見の強さが宇宙に浮かぶ金平糖のような立体になる診断ゲーム。選択肢ごとの利点・代償の解説、倫理観と道徳観の2択、4文字コードで表す64タイプ、自分の中の矛盾、似ている思想家や政治家をまとめたレポート付き。スマホ向けの日本語アプリで、ポリティカルコンパスや価値観診断の立体版。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap">
 <style>
@@ -78,6 +78,8 @@ summary::after{content:"+";text-align:center;font-weight:500}details[open] summa
 #dec{display:grid;gap:8px;margin:14px 0}#dec div{display:grid;grid-template-columns:4em repeat(4,1fr);gap:6px;align-items:center}#dec button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font:900 20px "Zen Maru Gothic",sans-serif}#dec [aria-pressed=true]{background:var(--ink);color:#fff}
 .read{list-style:none;margin:8px 0 0;padding:0}.read li{display:grid;grid-template-columns:4em 1fr;gap:6px;line-height:1.6;margin-top:4px}
 .all{list-style:none;margin:8px 0 14px;padding:0;display:grid;gap:4px}.all li{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-radius:10px;line-height:1.5}.all small{flex:none;font-size:13.5px;color:var(--soft)}.all .me{background:#ffdc2e;font-weight:700}.all .me small{color:var(--ink)}
+.kh{font-size:18px;margin:22px 0 2px}.kin{padding:12px 0;border-top:1px solid var(--line)}.kin a{font-weight:700;font-size:17px;text-underline-offset:3px}.kin small{margin-left:8px;font-size:13.5px;color:var(--soft)}.kin p{font-size:15px;line-height:1.6}
+.cmp{display:grid;grid-template-columns:3.6em 1fr;gap:2px 8px;align-items:center;font-size:13px;margin:8px 0 6px;line-height:1.5}.cmp i{position:relative;height:12px;border-radius:6px;background:#dcdce9}.cmp i::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--soft)}.cmp b,.cmp u{position:absolute;top:50%;border-radius:50%;transform:translate(-50%,-50%)}.cmp b{width:12px;height:12px;background:var(--ink)}.cmp u{width:18px;height:18px;border:4px solid #fff;box-shadow:0 0 0 1.5px var(--ink)}
 #shot{position:fixed;inset:0;background:#150f26f2;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;color:#fff;text-align:center;z-index:5}#shot[hidden]{display:none}#shot img{max-width:min(86vw,440px);max-height:72vh;border-radius:14px}#shot button{color:var(--ink)}
 a{color:inherit}
 </style>
@@ -550,6 +552,101 @@ const formula = t => `${t.code}（${lr(t.key)}）${t.kind ? `×${INNER[t.kind]}�
 
 </script>
 <script>
+// 「だれに似ている？」のデータ。x = [国, お金, 価値観, 力]、−2が左端、+2が右端。政治思想と信仰の地図と同じ値
+const IDEAS = [
+  {"id":"neolib","n":"新自由主義","x":[-0.8,1.7,null,null],"s":"市場の競争を、社会全体の仕組みに広げる。"},
+  {"id":"libertarian","n":"リバタリアニズム","x":[null,2,-0.5,-2],"s":"他人を害さない限り、国家は手を出すな。"},
+  {"id":"socdem","n":"社会民主主義","x":[-0.8,-1.1,-1,-0.6],"s":"資本主義は残し、税と福祉で角をとる。"},
+  {"id":"demsoc","n":"民主社会主義","x":[-1,-1.6,-1.6,-0.9],"s":"民主制を守りながら、資本主義の先へ進む。"},
+  {"id":"commu","n":"共産主義","x":[-1,-2,-1,1.6],"s":"生産手段を共有し、階級のない社会をめざす。"},
+  {"id":"liberal","n":"リベラル（米国民主党型）","x":[-1,-0.8,-1.5,-0.7],"s":"個人の自由を、政府の手も借りて実質にする。"},
+  {"id":"conserv","n":"保守（コンサバティブ）","x":[0.8,1,1.2,0.7],"s":"うまく働いてきたものを、急に壊さない。"},
+  {"id":"techright","n":"テックライト","x":[0.6,1.6,-0.3,1],"s":"技術の加速を、規制と「目覚めた」文化から解き放つ。"},
+  {"id":"green","n":"環境主義（緑の政治）","x":[-1.4,-1.2,-1.3,-0.8],"s":"経済を、地球の限界の内側に収める。"},
+  {"id":"neocon","n":"ネオコン（新保守主義）","x":[1,0.6,0.4,0.8],"s":"軍事力を使ってでも、民主制の世界を守り広げる。"},
+  {"id":"natcon","n":"ナショナル保守","x":[1.8,0.1,1.5,1],"s":"市場も同盟も、国民国家の役に立つ限りで使う。"},
+  {"id":"altright","n":"オルタナ右派","x":[2,null,1.7,1.4],"s":"国家を、人種の共同体として作り直そうとする。"},
+  {"id":"postlib","n":"ポストリベラル右派","x":[1.2,-0.5,1.9,1.3],"s":"個人の自由を最高の価値とする時代を、終わらせる。"},
+  {"id":"communit","n":"コミュニタリアニズム","x":[null,-0.6,0.6,0.3],"s":"人は、共同体の中で初めて自分になる。"},
+  {"id":"christnat","n":"宗教ナショナリズム","x":[1.5,null,2,1.2],"s":"この国は、この信仰の国であるべきだ。"},
+  {"id":"fascism","n":"ファシズム","x":[2,-0.3,1.4,2],"s":"民族の再生のために、個人を国家に溶かす。"},
+  {"id":"theoc","n":"神権政治","x":[null,null,1.9,1.8],"s":"神の法を、国の法の上に置く。"},
+  {"id":"nrx","n":"新反動主義（暗黒啓蒙）","x":[0.6,1.3,0.8,2],"s":"民主制をやめ、国家を会社のように経営する。"},
+  {"id":"anarch","n":"無政府主義","x":[null,-1.6,-1.5,-2],"s":"支配そのものをなくし、自発的な協力で暮らす。"}
+];
+const THINKERS = [
+  {"n":"プラトン","y":"前427–前347","s":"民主制は扇動に流れる。真理を知る者が治めるべきだ。","x":[0,-0.8,0.8,1.7],"e":"v"},
+  {"n":"アリストテレス","y":"前384–前322","s":"人は共同体の動物で、政治の目的は「よく生きる」ことにある。","x":[0.2,0.1,1,0.3],"e":"v"},
+  {"n":"トマス・アクィナス","y":"1225頃–1274","s":"アリストテレスとキリスト教を結び、自然法と共通善を説いた。カトリックの政治論の土台。","x":[0,-0.3,1.7,0.9],"e":"d"},
+  {"n":"ホッブズ","y":"1588–1679","s":"国家がなければ万人の闘争になる。安全と引きかえに、権利を主権者へ渡す。","x":[0.8,0.1,0.1,1.9],"e":"r"},
+  {"n":"ロック","y":"1632–1704","s":"生命、自由、財産は国家より先にある。政府は同意で作られ、権利を侵せば倒してよい。政教分離も説いた。","x":[-0.6,1.2,-0.3,-1.4],"e":"d"},
+  {"n":"ルソー","y":"1712–1778","s":"私有が不平等を生んだ。人民が自ら法を作り、それに従うときに自由になる。","x":[0.2,-1.3,-0.4,-0.5],"e":"v"},
+  {"n":"アダム・スミス","y":"1723–1790","s":"市場は、利己心からでも全体の利益を生みうる。ただし独占を警戒し、共感を道徳の土台に置いた。","x":[-1,1.2,0.3,-0.7],"e":"v"},
+  {"n":"カント","y":"1724–1804","s":"人を手段としてだけ扱うな。自ら立てた法に従うのが自由だ。諸国の連合による永遠平和も構想した。","x":[-1.6,0.1,-0.8,-1.2],"e":"d"},
+  {"n":"バーク","y":"1729–1797","s":"社会は、死者と生者とこれから生まれる者の契約。抽象的な理屈で壊すな。","x":[0.5,0.8,1.6,0.1],"e":"v"},
+  {"n":"ヘルダー","y":"1744–1803","s":"民族ごとに固有の言語と文化がある。本人は、民族に優劣をつけることには反対した。","x":[0.5,-0.1,0.9,-0.8],"e":"c"},
+  {"n":"ヘーゲル","y":"1770–1831","s":"自由は、家族、市民社会、国家という制度の中で実現する。歴史は対立を通じて進む。","x":[0.7,-0.2,0.7,1],"e":"c"},
+  {"n":"ミル","y":"1806–1873","s":"他人に害を与えない限り、個人に干渉するな。結果としての幸福を最大に。","x":[-0.8,-0.1,-1.4,-1.7],"e":"r"},
+  {"n":"マルクス","y":"1818–1883","s":"歴史を動かすのは階級の対立。資本主義は自らの矛盾で終わる。","x":[-1.5,-2,-1.5,0.2],"e":"r"},
+  {"n":"シュミット","y":"1888–1985","s":"政治の本質は友と敵の区別。例外状態を決める者が主権者だ。ナチスに協力した法学者。","x":[1.8,0,0.9,2],"e":""},
+  {"n":"ハイエク","y":"1899–1992","s":"社会の知識は分散していて、計画では扱えない。市場は設計されずに育った秩序だ。","x":[-0.7,1.9,0.4,-1.3],"e":"r"},
+  {"n":"ロールズ","y":"1921–2002","s":"自分の境遇を知らずに選ぶなら、最も不利な人に配慮した社会を選ぶはずだ。","x":[-0.8,-1.1,-1,-1],"e":"d"},
+  {"n":"マッキンタイア／サンデル","y":"1929–2025／1953–","s":"共同体の物語から切り離された個人には、正義も徳も語れない。","x":[0.2,-0.7,0.9,0.1],"e":"v"},
+  {"n":"ギリガン（ケアの倫理）","y":"1936–","s":"正義を抽象的な原則だけで語ると、世話や関係から生まれる道徳が見えなくなる。","x":[-0.9,-1.2,-1.3,-0.8],"e":"c"}
+];
+const PERSONS = [
+  {"id":"p-fdr","n":"フランクリン・ローズヴェルト","y":"米大統領 1933–45","x":[-0.6,-1.3,-0.4,0.8],"s":"大恐慌に、公共事業と社会保障で立ち向かった。"},
+  {"id":"p-ike","n":"アイゼンハワー","y":"米大統領 1953–61","x":[0.3,0.2,0.7,0.3],"s":"「中道」を掲げ、財政は引き締めつつ、ニューディールの社会保障は残した。"},
+  {"id":"p-mlk","n":"キング牧師","y":"公民権運動の指導者 1929–68","x":[-1.2,-1.4,-1.1,-1.6],"s":"聖書とガンディーの非暴力で、人種隔離と闘った。"},
+  {"id":"p-nixon","n":"ニクソン","y":"米大統領 1969–74","x":[0.5,-0.2,0.8,1],"s":"法と秩序を掲げる一方、環境保護庁を作るなど政府の役割も広げた。"},
+  {"id":"p-reagan","n":"レーガン","y":"米大統領 1981–89","x":[1,1.7,1.3,0.4],"s":"減税、規制緩和、反共の軍拡、宗教保守を一つに束ねた。"},
+  {"id":"p-obama","n":"オバマ","y":"米大統領 2009–17","x":[-1,-0.6,-1.2,-0.1],"s":"医療保険を広げ、国際協調を重んじた。無人機による攻撃も増やした。"},
+  {"id":"p-sanders","n":"サンダース","y":"米上院議員 1941–","x":[-0.5,-1.7,-1.3,-0.8],"s":"民主社会主義者を名乗り、国民皆保険と富裕層への課税を訴える。"},
+  {"id":"p-aoc","n":"オカシオ＝コルテス","y":"米下院議員 1989–","x":[-1,-1.7,-1.8,-0.8],"s":"気候対策と雇用を結ぶ「グリーン・ニューディール」を掲げる。"},
+  {"id":"p-trump","n":"トランプ","y":"米大統領 2017–21、2025–","x":[1.8,0.5,1.1,1.6],"s":"関税、移民の制限、大統領権限の拡大を進める。減税と規制緩和も行う。"},
+  {"id":"p-vance","n":"ヴァンス","y":"米副大統領 1984–","x":[1.6,-0.1,1.7,1.3],"s":"家族と国内産業を重んじ、ポストリベラル右派を自認する。"},
+  {"id":"p-shibusawa","n":"渋沢栄一","y":"実業家 1840–1931","x":[-0.4,0.6,0.5,-0.1],"s":"『論語と算盤』で、道徳と経済の両立を説いた。"},
+  {"id":"p-matsushita","n":"松下幸之助","y":"パナソニック創業者 1894–1989","x":[0.2,0.9,0.5,0.2],"s":"企業は「社会の公器」だと考え、のちに「無税国家」も唱えた。"},
+  {"id":"p-koch","n":"チャールズ・コーク","y":"コーク・インダストリーズ 1935–","x":[-0.6,2,-0.2,-1.5],"s":"小さな政府、自由貿易、刑事司法の改革を支援してきた。"},
+  {"id":"p-gates","n":"ビル・ゲイツ","y":"マイクロソフト創業者 1955–","x":[-1.4,0.4,-0.9,0.1],"s":"国際保健と気候の対策に、巨額の私財を投じる。"},
+  {"id":"p-soros","n":"ジョージ・ソロス","y":"投資家 1930–","x":[-1.7,-0.3,-1.3,-1.4],"s":"哲学者ポパーの「開かれた社会」を掲げ、民主化運動を支援してきた。"},
+  {"id":"p-thiel","n":"ピーター・ティール","y":"投資家 1967–","x":[0.9,1.6,0.8,1.2],"s":"規制と世界政府を強く警戒し、キリスト教の終末論で技術を語る。"},
+  {"id":"p-andreessen","n":"マーク・アンドリーセン","y":"投資家 1971–","x":[0.7,1.8,-0.3,0.4],"s":"2023年の「テクノ・オプティミスト宣言」で、技術の減速を悪とみなした。"},
+  {"id":"p-musk","n":"イーロン・マスク","y":"テスラ、スペースX 1971–","x":[1.1,1.6,0.7,0.9],"s":"規制緩和と政府の縮小を訴え、反「目覚めた」文化を掲げる。"},
+  {"id":"p-tanzan","n":"石橋湛山","y":"首相 1956–57、言論人","x":[-1.2,0.4,-0.4,-1.3],"s":"戦前に植民地の放棄を説いた「小日本主義」の論客。"},
+  {"id":"p-yoshida","n":"吉田茂","y":"首相 1946–47、48–54","x":[-0.3,0.5,0.7,0.4],"s":"軽武装と経済の復興を優先し、安全保障は米国に頼った。"},
+  {"id":"p-kakuei","n":"田中角栄","y":"首相 1972–74","x":[-0.2,-0.8,0.3,0.3],"s":"公共事業で、都市の富を地方へ配った。"},
+  {"id":"p-nakasone","n":"中曽根康弘","y":"首相 1982–87","x":[1.1,1,1.1,0.6],"s":"国鉄、電電公社、専売公社を民営化し、「戦後政治の総決算」を掲げた。"},
+  {"id":"p-doi","n":"土井たか子","y":"社会党委員長、衆院議長 1928–2014","x":[-1.4,-1.2,-1.4,-1.2],"s":"護憲と平和、消費税への反対、女性の政治参加を訴えた。"},
+  {"id":"p-murayama","n":"村山富市","y":"首相 1994–96","x":[-1.2,-0.9,-1,-0.6],"s":"社会党から首相になり、自衛隊を合憲と認めた。"},
+  {"id":"p-koizumi","n":"小泉純一郎","y":"首相 2001–06","x":[0.6,1.5,0.2,0.5],"s":"郵政民営化を進め、自衛隊をイラクへ派遣した。"},
+  {"id":"p-abe","n":"安倍晋三","y":"首相 2006–07、12–20","x":[1.3,0.4,1.3,0.8],"s":"集団的自衛権の行使を認め、金融緩和と財政出動を組み合わせた。"},
+  {"id":"p-takaichi","n":"高市早苗","y":"首相 2025–","x":[1.6,-0.1,1.6,1],"s":"防衛力と情報機能の強化、憲法改正、「責任ある積極財政」を掲げる。"},
+  {"id":"p-sunwen","n":"孫文","y":"革命家 1866–1925","x":[0.6,-0.8,-1.2,0.5],"s":"民族、民権、民生の「三民主義」を唱えた。"},
+  {"id":"p-mao","n":"毛沢東","y":"中国共産党の指導者 1893–1976","x":[1,-2,-1.9,2],"s":"農民を主役にした革命で、国と文化を根こそぎ変えようとした。"},
+  {"id":"p-zhou","n":"周恩来","y":"中国首相 1949–76","x":[-0.3,-1.6,-0.9,1.1],"s":"革命政権の中で、実務と外交を担った。"},
+  {"id":"p-deng","n":"鄧小平","y":"中国の最高実力者 1978–90年代","x":[0.2,0.8,-0.3,1.6],"s":"市場を取り入れ、政治は共産党の一党支配を保った。"},
+  {"id":"p-xi","n":"習近平","y":"中国国家主席 2013–","x":[1.6,-0.7,1.1,2],"s":"党による統制、国家の安全、「中華民族の偉大な復興」を優先する。"},
+  {"id":"p-lky","n":"リー・クアンユー","y":"シンガポール首相 1959–90","x":[0.3,1.1,1,1.5],"s":"開かれた市場、厳しい法、国が導く住宅と貯蓄を組み合わせた。"},
+  {"id":"p-gandhi","n":"ガンディー","y":"インド独立の指導者 1869–1948","x":[-0.9,-0.9,0.9,-1.6],"s":"非暴力と、村の自治を理想にした。"},
+  {"id":"p-nehru","n":"ネルー","y":"インド首相 1947–64","x":[-1.1,-1.2,-1.1,-0.3],"s":"政教分離、計画経済、非同盟を柱にした。"},
+  {"id":"p-modi","n":"モディ","y":"インド首相 2014–","x":[1.4,0.8,1.7,1.1],"s":"経済成長と、ヒンドゥー・ナショナリズムを結びつける。"},
+  {"id":"p-kdj","n":"金大中","y":"韓国大統領 1998–2003","x":[-1.1,0.4,-0.7,-0.9],"s":"軍事政権に抗し、死刑判決を受けながら民主化を求め続けた。"},
+  {"id":"p-lenin","n":"レーニン","y":"ロシア革命の指導者 1870–1924","x":[-1.3,-2,-1.9,1.9],"s":"少数の革命家の党が、労働者を導くべきだと考えた。"},
+  {"id":"p-churchill","n":"チャーチル","y":"英首相 1940–45、51–55","x":[1,0.5,1.1,0.3],"s":"帝国と議会制の伝統を守り、ナチスとの妥協を拒んだ。"},
+  {"id":"p-degaulle","n":"ドゴール","y":"仏大統領 1959–69","x":[1.6,-0.3,1,1],"s":"強い大統領制、独自の核、国家主導の経済を進めた。"},
+  {"id":"p-palme","n":"パルメ","y":"スウェーデン首相 1969–76、82–86","x":[-1.5,-1.5,-1.5,-0.8],"s":"福祉国家を広げ、大国の戦争を東西の区別なく批判した。"},
+  {"id":"p-thatcher","n":"サッチャー","y":"英首相 1979–90","x":[1,1.9,1.2,0.7],"s":"民営化と労働組合の改革を進めた。「社会などというものはない」と語った。"},
+  {"id":"p-gorbachev","n":"ゴルバチョフ","y":"ソ連の指導者 1985–91","x":[-1.4,-0.7,-1,-0.9],"s":"情報公開と改革を進め、冷戦を終わらせた。"},
+  {"id":"p-mandela","n":"マンデラ","y":"南アフリカ大統領 1994–99","x":[-1,-0.5,-1.1,-1.1],"s":"人種隔離と闘って27年間投獄され、報復より和解を選んだ。"},
+  {"id":"p-khomeini","n":"ホメイニ","y":"イラン最高指導者 1979–89","x":[1.1,-0.4,2,2],"s":"「法学者の統治」を唱え、王制を倒した。"},
+  {"id":"p-merkel","n":"メルケル","y":"独首相 2005–21","x":[-1,0.4,-0.1,-0.1],"s":"合意を重んじ、少しずつ動かす政治を続けた。"},
+  {"id":"p-putin","n":"プーチン","y":"ロシア大統領 2000–08、12–","x":[1.9,0.1,1.5,1.9],"s":"国家の統制、伝統的価値、大国の復活を掲げる。"},
+  {"id":"p-milei","n":"ミレイ","y":"アルゼンチン大統領 2023–","x":[0.3,2,0.7,-0.2],"s":"無政府資本主義者を名乗り、省庁と支出を大幅に削る。"}
+];
+
+</script>
+<script>
 // 立体の星。1問＝1本の軸。A側の極と、球の真裏にあるB側の極を持つ。
 // A側の極は全て z>0 の半球にあるので、全問がA側に最大なら完全な半球になる。
 const HUE = GENRES.map((g, i) => (330 + i * 180 / GENRES.length) % 360);
@@ -824,6 +921,29 @@ const typeCard = t => { const L = LETTERS[t.near]; return `<section><h2>${t.name
   <p>隣の型は<strong>${t.nkey}「${NAMES[t.nkey][0]}」</strong>です。「${L.t}」の答えがいちばん中間に近く、ここが少し動くと入れ替わります。</p>
   <button class="sub" id="how" style="margin-top:14px">タイプの読み方・全タイプを見る</button></section>`; };
 
+/* ── だれに似ている？ ── */
+const MAP = 'map.html';   // 政治思想と信仰の地図
+// 自分の4軸を、思想・人物と同じ −2..2 の目盛りにそろえる（大文字になる境目が ±1）
+const meOf = t => t.ax.map(a => Math.max(-2, Math.min(2, a.m / BIG)));
+const far = (u, x) => { const d = x.map((v, i) => v === null ? null : (v - u[i]) ** 2).filter(v => v !== null); return Math.sqrt(d.reduce((a, b) => a + b, 0) / d.length) + .3 * (4 - d.length); };
+function kin(t, E) {
+  const u = meOf(t), sort = (L, v) => [...L].map(o => ({ o, d: far(v, o.x) - (o.e && E.top.length && E.c[o.e] > E.top[0][1] - .01 ? .3 : 0) })).sort((a, b) => a.d - b.d).map(x => x.o);
+  const v = u.map((a, i) => i === t.near ? (t.ax[i].right ? -1 : 1) : a), ideas = sort(IDEAS, u), men = sort(PERSONS, u), th = sort(THINKERS, u);
+  return { u, ideas: ideas.slice(0, 3), th: th.slice(0, 2), thFar: th[th.length - 1], men: men.slice(0, 3), manFar: men[men.length - 1],
+    nIdea: sort(IDEAS, v).find(o => !ideas.slice(0, 3).includes(o)), nMan: sort(PERSONS, v).find(o => !men.slice(0, 3).includes(o)) };
+}
+const cmp = (u, x) => { const A = [], B = []; x.forEach((v, i) => { if (v === null) return; const d = Math.abs(v - u[i]); if (d < .75) A.push(LETTERS[i].t); else if (d > 1.25) B.push(LETTERS[i].t); }); return `${A.length ? '近い：' + A.join('、') : ''}${A.length && B.length ? '　' : ''}${B.length ? '離れている：' + B.join('、') : ''}`; };
+const kinCard = (u, o, hash) => `<div class="kin"><a href="${MAP}#${hash || o.id}">${o.n}</a>${o.y ? `<small>${o.y}</small>` : ''}<p>${o.s}</p><div class="cmp" aria-hidden="true">${o.x.map((v, i) => `<span>${LETTERS[i].t}</span><i>${v === null ? '' : `<b style="left:${50 + v * 23}%"></b>`}<u style="left:${50 + u[i] * 23}%"></u></i>`).join('')}</div><p class="note">${cmp(u, o.x)}</p></div>`;
+function kinSection(t, E) {
+  const k = kin(t, E), L = LETTERS[t.near], to = t.ax[t.near].right ? L.l : L.r;
+  return `<section><h2>だれに似ている？</h2><p>4つの軸の位置が近い順です。白い輪があなた、黒い点が相手。左が左寄り、右が右寄りです。</p>
+  <h3 class="kh">近い思想</h3>${k.ideas.map(o => kinCard(k.u, o)).join('')}
+  <h3 class="kh">近い哲学者</h3>${k.th.map(o => kinCard(k.u, o, 'roots')).join('')}<p class="note">${E.n ? `倫理の問いで強く出た「${ETHICS.names[E.top[0][0]]}」も加味しています。` : '倫理の問いに答えると、判断の論理も加味されます。'}いちばん遠いのは<strong>${k.thFar.n}</strong>です。「${k.thFar.s}」</p>
+  <h3 class="kh">近い人物</h3>${k.men.map(o => kinCard(k.u, o)).join('')}<p class="note">いちばん遠いのは<strong>${k.manFar.n}</strong>（${k.manFar.y}）です。</p>
+  <h3 class="kh">隣の系列</h3><p>「${L.t}」の答えが<strong>${to}</strong>の側へ動くと、近くに来る思想と人物です。</p>${k.nIdea ? kinCard(k.u, k.nIdea) : ''}${k.nMan ? kinCard(k.u, k.nMan) : ''}
+  <p class="note" style="margin-top:12px">似ているのは政策の向きだけで、人柄や行いではありません。支持や投票を勧めるものでもありません。相手の位置は、作り手が言動と政策から置いた目安です。名前を押すと「政治思想と信仰の地図」で詳しく読めます。</p></section>`;
+}
+
 /* ── タイプの読み方 ── */
 function codebook(ret, start, mine) {
   let code = start || 'NsTo'; tag.textContent = '';
@@ -870,7 +990,7 @@ function report() {
   show(`<div class="rep">${T64 ? `<p class="note">あなたのタイプは</p>${tiles(T64.code, true)}<h1 class="nick">${T64.name}</h1><p class="form">${formula(T64)}</p>` : `<h1>${title}</h1><p class="note" style="margin-top:8px">タイプ名は、もう少し多くの問いに立場を示すと決まります。</p>`}
   <div class="nums"><div><b>${pc(str)}%</b>主張の強さ</div><div><b>${B}<span style="font-size:17px"> 対 </span>${A}</b>ひらく側とまもる側</div><div><b><span class="sw" style="background:${cssRGB(mix)}"></span></b>全色を混ぜた光。多いほど白い</div></div>
   ${d < N ? `<p class="note" style="margin-top:12px">${d} / ${N}問に答えた時点の結果です。</p>` : ''}
-  ${T64 ? typeCard(T64) : ''}
+  ${T64 ? typeCard(T64) + kinSection(T64, E) : ''}
   <section><h2>あなたの考えの全体像</h2>${T64 ? `<p>${title}です。</p>` : ''}${sum.map(s => `<p>${s}</p>`).join('')}</section>
   ${T.length ? `<section><h2>考えがぶつかっている場所</h2><p>矛盾は間違いではありません。二つの答えの間に、まだ言葉にしていないあなたの基準が隠れています。</p>${T.slice(0, 5).map(ten).join('')}${T.length > 5 ? `<details style="margin-top:14px"><summary style="grid-template-columns:1fr 20px">ほかの${T.length - 5}か所も見る</summary>${T.slice(5).map(ten).join('')}</details>` : ''}</section>` : op.length > 11 ? `<section><h2>考えがぶつかっている場所</h2><p>用意した${TENSIONS.length}通りの組み合わせでは、目立つ矛盾は見つかりませんでした。考えが整理されているか、対立の片側だけに意見があるかのどちらかです。</p></section>` : ''}
   <section><h2>分野をまたぐ、あなたの原則</h2><p>別々の問いへの答えを、共通する考え方で束ねました。</p>${P.map(x => x.few ? '' : `<div class="pri"><b>${x.p.n}</b><span class="bar" aria-hidden="true"><i style="left:${50 + x.m * x.p.dir * 46}%"></i></span><span class="ends"><span>${x.p.left}</span><span>${x.p.right}</span></span><p>${Math.abs(x.m) < .15 ? '場面によって両方の側に分かれ、一つの傾向にはまとまりません。' : (x.m > 0 ? x.p.hi : x.p.lo) + (x.agree > .7 ? 'があり、ほぼ一貫しています。' : 'がありますが、例外もあります。')}${x.odd.length && x.agree < .98 ? `${Math.abs(x.m) < .15 ? '分かれ目の一つは' : '例外は'}、${QUESTIONS[QI[x.odd[0].k]].t}についての「${stance(x.odd[0].k)}」です。` : ''}</p></div>`).join('') || '<p class="note">答えた問いが増えると表示されます。</p>'}</section>
@@ -893,7 +1013,7 @@ function report() {
   if ($('how')) $('how').onclick = () => codebook(report, T64.code, T64.key);
   $('img').onclick = () => { const u = Star.shot(T64 ? T64.code + '　' + T64.name : title, T64 ? formula(T64) : 'こんぺいとう座標'); if (!u) return; const m = $('shot'); m.querySelector('img').src = u; m.hidden = false; $('shotx').focus(); };
   $('copy').onclick = async e => {
-    const cl = [`こんぺいとう座標${T64 ? `\n私は${T64.code}「${T64.name}」でした\n${formula(T64)}` : ''}\n${title}\n主張の強さ ${pc(str)}%`, ...sum, T.length ? '【考えがぶつかっている場所】\n' + T.map(x => `・${x.t[1]}\n　${x.t[2]}\n　問い：${x.t[3]}`).join('\n') : '', E.n ? '【倫理】' + E.top.map(x => `${ETHICS.names[x[0]]} ${pc(x[1])}%`).join('、') : '', M.n ? '【道徳】' + M.top.map(x => `${MORALS.names[x[0]]} ${pc(x[1])}%`).join('、') : '', '【答え】\n' + QUESTIONS.map(q => `${q.t}：${stance(q.id)}`).join('\n')].filter(Boolean).join('\n\n');
+    const cl = [`こんぺいとう座標${T64 ? `\n私は${T64.code}「${T64.name}」でした\n${formula(T64)}` : ''}\n${title}\n主張の強さ ${pc(str)}%`, ...sum, T64 ? (k => `【だれに似ている？】\n思想：${k.ideas.map(o => o.n).join('、')}\n哲学者：${k.th.map(o => o.n).join('、')}\n人物：${k.men.map(o => o.n).join('、')}`)(kin(T64, E)) : '', T.length ? '【考えがぶつかっている場所】\n' + T.map(x => `・${x.t[1]}\n　${x.t[2]}\n　問い：${x.t[3]}`).join('\n') : '', E.n ? '【倫理】' + E.top.map(x => `${ETHICS.names[x[0]]} ${pc(x[1])}%`).join('、') : '', M.n ? '【道徳】' + M.top.map(x => `${MORALS.names[x[0]]} ${pc(x[1])}%`).join('、') : '', '【答え】\n' + QUESTIONS.map(q => `${q.t}：${stance(q.id)}`).join('\n')].filter(Boolean).join('\n\n');
     try { await navigator.clipboard.writeText(cl); e.target.textContent = 'コピーしました'; } catch (x) { e.target.textContent = 'コピーできませんでした'; }
   };
 }

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>政治思想と信仰の地図</title>
+<meta name="claude:search" content="新自由主義、リベラル、ネオコン、ポストリベラル右派、テックライト、オルタナ右派、共産主義、独裁主義など23の政治的立場と48人の政治家・実業家を、国・お金・価値観・力の4つの軸で図解する日本語の解説ページ。ロックやカントなど哲学の源流と対立点、キリスト教・イスラム教・ユダヤ教などの信仰が政治と結びつく仕組みも扱う。軸を切り替えられる地図付きの政治思想入門・用語集。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17131f);--ink:light-dark(#1d1530,#f3effa);--soft:light-dark(#5d5570,#b9b0cb);--line:light-dark(#d9d4e4,#3d354f);--card:light-dark(#f5f2fa,#231d30);--hero:#ffcf33;--deep:light-dark(#3a1650,#2a0f3b);--hot:light-dark(#d4264f,#ff7d98)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip;line-break:strict}
+h1,h2,h3{font-family:"Kaisei Tokumin","Hiragino Mincho ProN",serif;font-weight:800;line-height:1.3;margin:0;text-wrap:balance;word-break:auto-phrase}h2{font-size:clamp(26px,4vw,38px)}h3{font-size:20px}
+p{margin:0}p+p{margin-top:10px}.in{max-width:1160px;margin:auto}.band{padding:clamp(34px,5vw,68px) max(5vw,16px)}.lead{max-width:44em;margin-top:12px}.note{font-size:14px;color:var(--soft);max-width:52em}
+button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.deep{background:var(--deep);color:#f7f0ff;--soft:#cdbbdd;--line:#6b4a80;--card:#ffffff14}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--hero);color:#1d1530;--soft:#4d4216}.hero h1{font-size:clamp(34px,5.4vw,56px);line-height:1.12}
+#map{position:relative;height:640px;margin-top:14px;background:#fff;border-radius:22px;overflow:hidden}
+#map::before,#map::after{content:"";position:absolute;background:#d8d2e6}#map::before{left:50%;top:34px;bottom:34px;width:2px}#map::after{top:50%;left:0;right:0;height:2px}
+#map a{position:absolute;transform:translate(-50%,-50%);padding:3px 9px;border-radius:14px;font-size:13px;font-weight:700;line-height:1.4;white-space:nowrap;text-decoration:none;z-index:1;color:#1d1530;transition:left .5s,top .5s}
+#map span{position:absolute;font-size:13px;font-weight:700;color:#4b4263;z-index:2;background:#fffc;padding:0 4px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.seg button{min-height:44px;padding:6px 16px;border:2px solid #1d1530;border-radius:22px;background:none;font-weight:700}.seg [aria-pressed=true]{background:#1d1530;color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}nav div{display:flex;gap:22px;overflow-x:auto;padding:0 max(5vw,16px)}nav a{flex:none;padding:12px 0;font-weight:700;font-size:15px;text-decoration:none}
+</style>
+<header class="band hero"><div class="in"><h1>政治思想と信仰の地図</h1>
+<p class="lead">右と左の一本線では、政治の言葉は並びません。「ネオリベ」はお金の話、「ネオコン」は外交の話、「独裁」は権力の形の話で、そもそも語っている層が違うからです。軸を切り替えると、仲間と敵が入れ替わります。</p>
+<div class="seg" id="seg"></div><div id="map"></div><p class="note" id="mute" style="margin-top:12px"></p>
+<p class="note" style="margin-top:6px">位置は、一般的な説明をもとに作り手が置いた目安です。重なりを避けるため少しずらしてあります。</p></div></header>
+<nav aria-label="目次"><div><a href="#labels">23の立場</a><a href="#people">人物</a><a href="#mix">重ね着</a><a href="#roots">哲学の源流</a><a href="#clash">対立点</a><a href="#route">信仰と政治</a><a href="#faith">信仰ごとの解説</a><a href="#src">出典</a></div></nav>
+
+<style>
+.grp{margin-top:40px}.grp>p{margin:4px 0 14px;color:var(--soft)}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{background:var(--card);border-radius:20px;padding:18px;scroll-margin-top:70px}.card[hidden]{display:none}.card h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.card h3 small{font:700 15px "Zen Kaku Gothic New",monospace;letter-spacing:.08em;color:var(--soft);flex:none}
+.card .one{font-weight:700;margin:4px 0 10px}.card dl{margin:12px 0 0;font-size:15px;line-height:1.7}.card dt{font-weight:700;font-size:14px;color:var(--hot);margin-top:8px}.card dd{margin:0}
+.ax{display:grid;grid-template-columns:3.6em 1fr;gap:3px 8px;align-items:center;font-size:13px}.ax i{position:relative;display:block;height:12px;border-radius:6px;background:var(--line)}.ax i::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--soft)}.ax b{position:absolute;top:-1px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink)}.ax em{font-style:normal;color:var(--soft);line-height:1}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 26px;margin-top:20px}.key p{display:flex;justify-content:space-between;gap:10px;border-top:2px solid var(--ink);padding:8px 0;margin:0;font-size:15px}
+.mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:22px}.mix h3{margin-bottom:8px}.lay{display:grid;gap:4px;margin-bottom:8px}.lay span{padding:6px 14px;border-radius:12px;font-weight:700;font-size:15px;color:#1d1530}.mix p{font-size:15px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:16px;font-size:15px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:10px 12px 10px 0;border-top:1px solid var(--line)}
+@media(max-width:640px){thead{display:none}tr{display:block;border-top:2px solid var(--line);padding:10px 0}td,tbody th{display:block;border:0;padding:2px 0}td::before{content:attr(data-l)"：";font-weight:700;color:var(--soft)}}
+</style>
+<main>
+<section class="band" id="labels"><div class="in"><h2>23の立場を、語っている層ごとに読む</h2>
+<p class="lead">4本の目盛りは、左端が左派寄り、右端が右派寄りです。「語らない」とある軸には、その言葉だけでは答えがありません。だから一人の人が、いくつもの立場を重ねて持てます。</p>
+<div class="key" id="key"></div><p class="note" style="margin-top:8px">4文字の記号は「<a href="index.html">こんぺいとう座標</a>」のタイプと同じ読み方です。大文字ははっきり、小文字は中間寄り、「·」は語らない軸です。</p>
+<div id="groups"></div></div></section>
+
+<style>
+#pm{position:relative;height:640px;background:#fff;border-radius:22px;overflow:hidden;margin-top:14px;border:1px solid var(--line)}.pmap::before,.pmap::after{content:"";position:absolute;background:#d8d2e6}.pmap::before{left:50%;top:34px;bottom:34px;width:2px}.pmap::after{top:50%;left:0;right:0;height:2px}
+.pmap a{position:absolute;transform:translate(-50%,-50%);padding:3px 9px;border-radius:14px;font-size:13px;font-weight:700;line-height:1.4;white-space:nowrap;text-decoration:none;z-index:1;color:#1d1530;transition:left .5s,top .5s}.pmap span{position:absolute;font-size:13px;font-weight:700;color:#4b4263;z-index:2;background:#fffc;padding:0 4px}
+#people .seg button{border-color:var(--ink)}#people .seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}.card .yr{font-size:13.5px;color:var(--soft);margin-bottom:8px}.card .chips{margin-top:12px}
+@media(max-width:600px){#pm{height:740px}}
+</style>
+<section class="band" id="people" style="padding-top:0"><div class="in"><h2>人物の地図：転換点になった人はどこに立つか</h2><p class="lead">思想は、人が使って初めて政治になります。地域と軸を選ぶと、同じ国の中の距離が見えます。鄧小平と習近平、アイゼンハワーとトランプのように、同じ党でも場所は大きく違います。</p>
+<div class="seg" id="pg"></div><div class="seg" id="pv" style="margin-top:10px"></div><div id="pm" class="pmap"></div>
+<p class="note" style="margin-top:12px">位置は、主に活動の中心だった時期の言動と政策から、作り手が置いた目安です。カードの下の名札は、一部でも重なる立場で、本人が名乗るとは限りません。功績や人柄の評価ではなく、支持や投票を勧めるものでもありません。</p><div class="cards" id="pc" style="margin-top:18px"></div></div></section>
+<section class="band" id="mix" style="background:var(--card)"><div class="in"><h2>現実の政治は、立場の重ね着でできている</h2><div class="mix" id="mixes"></div>
+<h3 style="margin-top:40px">米国の右派も、争点ごとに割れる</h3>
+<table><thead><tr><th>陣営<th>移民<th>技術とAI<th>対外軍事<th>経済</tr></thead><tbody id="split"></tbody></table>
+<p class="note" style="margin-top:10px">おおまかな傾向です。高技能移民のビザをめぐる<a href="https://dissentmagazine.org/online_articles/fissures-in-trumpworld/">対立</a>や、2026年のイラン戦争をめぐる<a href="https://www.npr.org/transcripts/nx-s1-5732601">対立</a>で、この割れ目が表に出ました。</p>
+<h3 style="margin-top:40px">取り違えやすい言葉の見分け方</h3><table><thead><tr><th>組み合わせ<th>見分ける問い</tr></thead><tbody id="vs"></tbody></table></div></section>
+
+<style>
+.think{margin-top:22px;border-left:4px solid var(--hot);padding-left:18px;display:grid;gap:22px}.think>div{position:relative;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) minmax(0,1fr);gap:4px 22px}.think>div::before{content:"";position:absolute;left:-28px;top:7px;width:16px;height:16px;border-radius:50%;background:var(--hot)}
+.think h3 small{display:block;font:500 13px "Zen Kaku Gothic New",sans-serif;color:var(--soft)}.think p{font-size:15px;margin:0}.chips{display:flex;flex-wrap:wrap;gap:6px;align-content:start}.chips a{padding:3px 11px;border-radius:14px;font-size:13px;font-weight:700;text-decoration:none;color:#1d1530}
+@media(max-width:600px){#map{height:740px}}@media(max-width:760px){.think>div{grid-template-columns:1fr}}
+.cl{margin-top:26px;border-top:2px solid var(--ink);padding-top:14px}.cl h3{text-align:center;margin-bottom:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:3px}.two div{padding:14px;color:#1d1530;font-size:15px;line-height:1.65}.two div:first-child{background:#ffe48a;border-radius:18px 0 0 18px}.two div+div{background:#d9c8f5;border-radius:0 18px 18px 0}.two b{display:block;font-size:16px}.two small{display:block;font-size:13px;margin-top:6px}.cl>p{font-size:15px;margin-top:8px}
+</style>
+<section class="band" id="roots"><div class="in"><h2>哲学の源流：同じ泉から、反対の川が流れる</h2>
+<p class="lead">ロックからはリベラルもリバタリアンも生まれ、ヘーゲルからは右派も左派も生まれました。思想家を「誰の味方か」で分けるより、「どの問いに、どう答えたか」で見るほうがつながりがわかります。</p>
+<div class="think" id="think"></div>
+<p class="note" style="margin-top:22px">「影響を受けた」には、本人が望まない使われ方も含みます。ニーチェは反ユダヤ主義を軽蔑しましたが、死後にナチスに利用されました。ネオコンがレオ・シュトラウスの弟子筋から生まれたという説明には、異論があります。</p></div></section>
+<section class="band" id="clash"><div class="in"><h2>対立の根にある、8つの問い</h2><p class="lead">政策の言い争いをたどると、たいていこのどれかに行き着きます。ここの左右は向かい合わせに置いただけで、右派と左派ではありません。どちらの列にも両派がいます。</p><div id="cls"></div></div></section>
+
+<style>
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;margin-top:24px}.loop div{position:relative;background:#ffcf33;color:#1d1530;border-radius:18px;padding:14px;font-size:14px;line-height:1.6}.loop b{display:block;font-size:17px}.loop div::after{content:"";position:absolute;right:-20px;top:50%;margin-top:-9px;border:9px solid transparent;border-left:12px solid #ffcf33;border-right:0}.loop div:last-child::after{display:none}
+@media(max-width:860px){.loop{grid-template-columns:1fr}.loop div::after{right:50%;top:100%;margin:4px -9px 0 0;border:9px solid transparent;border-top:12px solid #ffcf33;border-bottom:0}}
+.bars{display:grid;gap:9px;margin-top:16px}.bars>div{display:grid;grid-template-columns:8.5em 1fr;gap:12px;align-items:center;font-size:15px}.bk{position:relative;height:26px;background:#ffffff1c;border-radius:6px}.bk i{position:absolute;top:0;bottom:0;font:700 13px/26px "Zen Kaku Gothic New",sans-serif;color:#1d1530;padding:0 7px}.bk::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#fff}
+.ends{display:flex;justify-content:space-between;padding-left:calc(8.5em + 12px);font-size:13.5px;margin-top:16px}
+.tree,.tree ul{list-style:none;margin:0;padding:0}.tree ul{margin-left:12px;border-left:2px solid var(--line)}.tree ul li{position:relative;padding:5px 0 5px 20px}.tree ul li::before{content:"";position:absolute;left:0;top:20px;width:14px;height:2px;background:var(--line)}.tree b{font-size:17px}.tree small{font-size:13.5px;color:var(--soft);margin-left:6px}
+.trees{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:34px;margin-top:20px}
+.f{border-top:2px solid var(--ink);padding:26px 0;display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:14px 36px}.f h3{font-size:25px}.f>div>p{font-size:15px}.tagx{display:inline-block;margin-top:8px;padding:3px 13px;border-radius:14px;font-weight:700;font-size:14px;color:#1d1530}.rt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.rt span{font-size:13px;border:1.5px solid var(--line);border-radius:12px;padding:1px 9px;color:var(--soft)}.rt .on{border-color:var(--hot);color:var(--ink);font-weight:700}
+.sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:12px 0}.sub div{background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.65}.sub b{display:block}
+@media(max-width:800px){.f{grid-template-columns:1fr}}
+.src{columns:2 320px;font-size:14px;padding-left:1.3em;margin-top:14px}
+</style>
+<section class="band deep" id="route"><div class="in"><h2>信仰が政治で「譲れなくなる」までの流れ</h2><p class="lead">信仰があるだけで政治が激しくなるわけではありません。教えが特定の争点と結びつき、組織と権力を得て、反発を「迫害」と受け取ったときに加速します。</p>
+<div class="loop"><div><b>教え</b>いのち、土地、家族、救いについての確信がある。</div><div><b>争点</b>中絶、領土、教育など、法律で決まる問題と重なる。</div><div><b>組織</b>教会、学校、メディア、選挙運動が人を動かす。</div><div><b>権力</b>政党や国家が支持と引きかえに、後ろ盾になる。</div><div><b>反発</b>批判を迫害の証拠と受け取り、教えへの確信がさらに強まる。</div></div>
+<h3 style="margin-top:36px">譲れなくなる6つの理由</h3><div class="sub" id="why"></div>
+<h3 style="margin-top:36px">同じキリスト教でも、支持政党は反対になる（米国）</h3><p class="ends"><span>← 民主党寄り</span><span>共和党寄り →</span></p><div class="bars" id="pew"></div><p class="note" style="margin-top:12px">その党を支持する、または党寄りと答えた割合（％）。片側だけの行は、出典の本文で確認できた数字のみ。Pew Research Center、2023〜24年調査。黒人教会は福音派と教義が近いのに、支持は逆です。信仰だけでなく、人種と歴史が政治を決めています。</p></div></section>
+
+<section class="band" id="faith"><div class="in"><h2>信仰の枝分かれと、政治との結びつき</h2><div class="trees" id="trees"></div>
+<p class="lead" style="margin:30px 0">以下は、政治との結びつきが強い流れを取り上げたものです。どの信仰にも、政治と距離を置く信者や、同じ教えから反対の結論を出す信者が大勢います。</p><div id="faiths"></div></div></section>
+<section class="band" id="src" style="background:var(--card)"><div class="in"><h2>出典と、このページの限界</h2><p class="lead">分類には、研究者の間でも争いがあります。「オルタナ右派」「ネオリベ」のように、批判する側が使い、本人は名乗らないことの多い言葉も含みます。時事の内容は2026年12月23日時点です。人物の説明のうち、存命の人物の一部は下の出典で、歴史上の人物は一般的な史実の理解で書いています。出典の媒体には、左右それぞれの立場のものがあります。哲学史と基本用語の説明は、一般的な理解にもとづきます。</p><ol class="src" id="srcs"></ol></div></section>
+</main>
+<script>
+// x = [国, お金, 価値観, 力]。−2が左端、+2が右端、null は「その言葉だけでは答えがない」
+const G=[['e','お金の考え方','市場と国家の役割について語る言葉。家族観や外交は、これだけでは決まりません。'],['c','四つをまとめた陣営','いくつもの層をまとめて抱える、政党や運動に近い言葉。国と時代で中身が変わります。'],['w','国と世界の考え方','外交と国家のまとまりについて語る言葉。'],['v','共同体と価値観の考え方','「よい生き方」を誰が決めるかをめぐる言葉。'],['p','権力の形','誰がどう支配するかの言葉。右派の独裁も左派の独裁もあります。'],['m','態度と手法','思想というより、政治のやり方を表す言葉。どの陣営にも現れます。']];
+const I=[
+{id:'neolib',g:'e',n:'新自由主義',sh:'ネオリベ',x:[-.8,1.7,null,null],s:'市場の競争を、社会全体の仕組みに広げる。',p:'規制緩和、民営化、減税、自由貿易を進める。国家をなくすのではなく、競争が働く場を国家に作らせるのが特徴。1980年前後のサッチャーとレーガンの政権で広まった。',y:'競争が無駄をなくし、貧しい国にも成長の機会を広げた。',b:'格差が広がり、医療や教育まで商品になった。失敗を個人の責任にしすぎる。',r:'ロックの所有権、スミスの市場論。直接にはハイエクとフリードマン。'},
+{id:'libertarian',g:'e',n:'リバタリアニズム',sh:'リバタリアン',x:[null,2,-.5,-2],s:'他人を害さない限り、国家は手を出すな。',p:'税も規制も、薬物や性の取り締まりも最小にする。経済では右、個人の自由では左と一致するため、左右の線に乗らない。',y:'自分の体と財産は自分のもの。善意の強制も強制である。',b:'出発点の不平等や、企業という権力を見落とす。',r:'ロックの自己所有、ミルの危害原理、ノージックの最小国家。'},
+{id:'socdem',g:'e',n:'社会民主主義',x:[-.8,-1.1,-1,-.6],s:'資本主義は残し、税と福祉で角をとる。',p:'選挙と議会を通じて、労働者の権利、公的医療、教育を広げる。北欧や戦後の西欧が代表例。',y:'市場の活力と安心を両立できると、実績で示した。',b:'高い税が要る。右からは大きすぎる政府、左からは資本主義の延命と批判される。',r:'マルクスを議会の道へ修正したベルンシュタイン。カント的な人格の尊重も支えにした。'},
+{id:'demsoc',g:'e',n:'民主社会主義',x:[-1,-1.6,-1.6,-.9],s:'民主制を守りながら、資本主義の先へ進む。',p:'主要産業の公有や、働く人による企業の運営をめざす。米国ではサンダースらの運動が広め、2026年の民主党予備選でも存在感を増した。',y:'政治だけでなく、職場にも民主制が必要だ。',b:'財源と効率に無理がある。激戦区では支持が広がりにくい。',r:'マルクスの資本主義批判、ルソーの人民主権、ミルの後期の協同組合論。'},
+{id:'commu',g:'e',n:'共産主義',x:[-1,-2,-1,1.6],s:'生産手段を共有し、階級のない社会をめざす。',p:'理論では、階級がなくなれば国家も消えるとする。社会主義は、そこへ至る前の段階、または広く生産手段の社会的所有をめざす考えを指す。20世紀の実際の国家は、前衛党による一党支配になった。図の「力」はその実績による。',y:'搾取は個人の悪意ではなく仕組みから生まれる。仕組みを変えなければ終わらない。',b:'市場なしの計画は失敗しやすく、一党支配は大量の弾圧と飢餓を招いた。',r:'ヘーゲルの歴史観を逆転させたマルクスとエンゲルス。前衛党の理論はレーニン。'},
+{id:'liberal',g:'c',n:'リベラル（米国民主党型）',sh:'リベラル（米）',x:[-1,-.8,-1.5,-.7],s:'個人の自由を、政府の手も借りて実質にする。',p:'公民権、中絶の権利、LGBTQの権利、社会保障、国際協調を支持する。党内には、穏健派から進歩派、民主社会主義者までいて、路線を争っている。欧州で「リベラル」といえば、むしろ市場寄りの自由主義を指すことが多い。',y:'貧困や差別があれば、形だけの自由には意味がない。',b:'右からは価値観の押しつけ、左からは企業と妥協しすぎだと批判される。',r:'ロックの権利、カントの人格、ミルの自由。まとめ直したのがロールズの『正義論』。'},
+{id:'conserv',g:'c',n:'保守（コンサバティブ）',sh:'保守',x:[.8,1,1.2,.7],s:'うまく働いてきたものを、急に壊さない。',p:'家族、信仰、法秩序、慣習を重んじ、変化はゆっくり進める。米国の戦後保守は、伝統派、自由市場派、反共派の連合で、もともと中に矛盾を抱えている。',y:'社会は、設計図では書けない知恵でできている。',b:'守っているものの中に、不公正な特権が混じっている。',r:'フランス革命を批判したバーク。懐疑の面ではヒューム。'},
+{id:'techright',g:'c',n:'テックライト',x:[.6,1.6,-.3,1],s:'技術の加速を、規制と「目覚めた」文化から解き放つ。',p:'シリコンバレーの起業家や投資家の右傾化を指す。規制緩和、AI開発の加速、防衛技術を推し、経営者のような強い指導力を好む。ティール、アンドリーセン、マスクらが代表とされるが、考えは一枚岩ではない。',y:'停滞した官僚制のほうが、技術より危険だ。',b:'選挙で選ばれない富豪の支配になる。右派の中の反移民派や宗教保守とも衝突する。',r:'リバタリアニズム、シュンペーターの創造的破壊、ニーチェの超人の通俗的な読み。ティールはジラールの影響を公言する。'},
+{id:'green',g:'c',n:'環境主義（緑の政治）',sh:'環境主義',x:[-1.4,-1.2,-1.3,-.8],s:'経済を、地球の限界の内側に収める。',p:'脱炭素、反原発、平和、草の根の民主制を結びつける。成長を続けながら環境を守る派と、脱成長を唱える派に分かれる。',y:'壊れた気候の上では、どんな政治も成り立たない。',b:'負担が低所得者に重い。原発をめぐって内部でも割れる。',r:'ルソーの自然観、ヨナスの未来世代への責任、カントの義務を人以外へ広げる議論。'},
+{id:'neocon',g:'w',n:'ネオコン（新保守主義）',sh:'ネオコン',x:[1,.6,.4,.8],s:'軍事力を使ってでも、民主制の世界を守り広げる。',p:'左派から転じた知識人が始めた。国際機関より米国の力を信じ、体制転換も選択肢に入れる。イラク戦争で影響力が頂点に達し、評判も落とした。「自国優先」とは違い、海外への関与に積極的。',y:'独裁を放置すれば、いずれ自分たちの危険になる。',b:'武力で民主制は植えつけられない。戦争が地域を壊した。',r:'ロック的な普遍の権利を、ホッブズ的な力で支える発想。シュトラウスの影響は論争中。'},
+{id:'natcon',g:'w',n:'ナショナル保守',x:[1.8,.1,1.5,1],s:'市場も同盟も、国民国家の役に立つ限りで使う。',p:'移民の制限、関税、産業政策、海外介入の抑制を掲げる。「アメリカ・ファースト」の知的な支え。小さな政府にこだわらない点で、従来の保守と分かれる。',y:'自由貿易と移民の利益は、一部の人に偏ってきた。',b:'国民の範囲を民族や宗教で狭め、少数派を締め出しやすい。',r:'ヘルダーの民族と文化、ヘーゲルの国家。現代ではハゾニー。'},
+{id:'altright',g:'w',n:'オルタナ右派',x:[2,null,1.7,1.4],s:'国家を、人種の共同体として作り直そうとする。',p:'2010年ごろからネットで広まった、白人至上主義を含む運動。皮肉や画像を使って若者に浸透した。2017年のシャーロッツビルの事件の後に組織は弱まったが、主張は別の集団に引き継がれている。',y:'白人の文化と人口が失われる、という危機感を語る。',b:'人種に優劣や純粋さを持ち込み、差別と暴力を正当化する。科学的な根拠もない。',r:'エヴォラの反近代思想、フランス新右翼のブノワ、ニーチェの選択的な利用。'},
+{id:'postlib',g:'v',n:'ポストリベラル右派',sh:'ポストリベラル',x:[1.2,-.5,1.9,1.3],s:'個人の自由を最高の価値とする時代を、終わらせる。',p:'自由主義は家族や地域を壊したと見て、国家が「共通善」を後押しすべきだと考える。労働者への支援に前向きで、市場重視の右派と対立する。デニーンやヴァーミュールが代表で、ヴァンス副大統領も自らをこの立場と語っている。',y:'中立を装う自由主義も、実は一つの価値観を押しつけている。',b:'誰の「善」かを国家が決めれば、権威主義と宗教の強制に近づく。',r:'アリストテレスとトマス・アクィナスの共通善、マッキンタイア。一部はシュミットも参照する。'},
+{id:'communit',g:'v',n:'コミュニタリアニズム',sh:'共同体主義',x:[null,-.6,.6,.3],s:'人は、共同体の中で初めて自分になる。',p:'何者でもない「個人」から正義を考えることを批判し、家族、地域、市民の徳を重んじる。左右どちらにもいて、サンデルが有名。',y:'権利だけでは、助け合う社会は作れない。',b:'共同体になじめない人や、内側の抑圧を軽く見る。',r:'アリストテレスの徳、ヘーゲルのカント批判、トクヴィルの結社論。'},
+{id:'christnat',g:'v',n:'宗教ナショナリズム',x:[1.5,null,2,1.2],s:'この国は、この信仰の国であるべきだ。',p:'国民であることと、ある宗教を信じることを重ねる。米国のキリスト教ナショナリズム、インドのヒンドゥトヴァ、ロシアの「ルースキー・ミール」など、宗教を問わず現れる。',y:'共通の信仰がなければ、国は道徳の土台を失う。',b:'違う信仰の人や無宗教の人を、二級の国民にする。',r:'ヘルダーの民族観と、各宗教の「選ばれた民」の物語。政教分離のロックと正面から対立する。'},
+{id:'author',g:'p',n:'独裁主義・権威主義',sh:'権威主義',x:[null,null,null,2],s:'権力を一人や一党に集め、競争と批判を封じる。',p:'選挙を形だけ行う国も多い。生活の全てには踏み込まず、政治に口を出さなければ放っておく型が一般的。右でも左でも、宗教でも軍でも成り立つ。',y:'混乱より安定を、議論より速さをもたらす。',b:'間違いを正す仕組みがなく、腐敗と弾圧が隠される。',r:'ホッブズの主権者、シュミットの「例外状態を決める者」。プラトンの哲人王も引かれる。'},
+{id:'total',g:'p',n:'全体主義',x:[null,null,null,2],s:'政治だけでなく、心と日常まで支配する。',p:'一つの思想、一つの党、秘密警察、宣伝で社会を丸ごと作り変える。ナチス・ドイツとスターリン時代のソ連が典型とされる。',y:'支持者は、分断のない一体の社会を夢見た。',b:'孤立した人々を動員し、敵とみなした集団を抹殺した。',r:'分析したのはアーレント。ルソーの一般意志に芽を見る説もあるが、反論も多い。'},
+{id:'fascism',g:'p',n:'ファシズム',x:[2,-.3,1.4,2],s:'民族の再生のために、個人を国家に溶かす。',p:'指導者への崇拝、暴力の賛美、反共産主義、反自由主義を特徴とする。大企業とは手を組みつつ、経済を国家に従わせた。今日では悪口として乱用されやすい。',y:'屈辱を受けた国民に、誇りと団結を約束した。',b:'侵略戦争と大量虐殺に行き着いた。',r:'ジェンティーレの国家論、ソレルの暴力論、シュミットの友と敵。'},
+{id:'theoc',g:'p',n:'神権政治',x:[null,null,1.9,1.8],s:'神の法を、国の法の上に置く。',p:'聖職者か、神の法の解釈者が最終の決定権を持つ。イランの「法学者の統治」が現代の代表例。',y:'人の作る法は移ろうが、神の法は正義の基準になる。',b:'神の名で語る人間を、誰も批判できなくなる。',r:'イスラム法学、中世の教皇権論。プラトンの哲人王との類似も指摘される。'},
+{id:'nrx',g:'p',n:'新反動主義（暗黒啓蒙）',sh:'新反動主義',x:[.6,1.3,.8,2],s:'民主制をやめ、国家を会社のように経営する。',p:'ヤーヴィンとランドが唱えた。平等と民主制こそ停滞の原因と見て、最高経営責任者のような君主を望む。人数は少ないが、テックライトの一部に影響を与えた。',y:'責任者がはっきりした組織のほうが、よく治まる。',b:'株主でない国民には、権利も出口もない。',r:'ホッブズの主権、カーライルの英雄崇拝、反民主制を説いたホッペ。'},
+{id:'anarch',g:'p',n:'無政府主義',x:[null,-1.6,-1.5,-2],s:'支配そのものをなくし、自発的な協力で暮らす。',p:'国家だけでなく、資本や家父長の支配にも反対する。共産主義とは、国家を使って革命を進めるかどうかで決裂した。',y:'人は命令がなくても助け合える。',b:'大きな社会で、暴力や対立をどう防ぐのかが見えない。',r:'プルードン、バクーニン、クロポトキン。ルソーの文明批判も遠い源流。'},
+{id:'pater',g:'m',n:'パターナリズム（父権的温情主義）',sh:'パターナリズム',x:[null,null,null,1],s:'本人のためを思って、本人の代わりに決める。',p:'シートベルトの義務、薬物の禁止、給付金の使い道の制限など。福祉国家にも保守にもある。強制せずに望ましい選択へ誘う「ナッジ」は、弱い形とされる。',y:'人は間違えるし、後悔する。防げる害は防ぐべきだ。',b:'大人を子ども扱いし、何が幸せかを他人が決める。',r:'プラトンの哲人王。批判の代表は、カントの自律とミルの危害原理。'},
+{id:'popul',g:'m',n:'ポピュリズム',x:[null,null,null,null],s:'「腐ったエリート」対「本当の民衆」で政治を語る。',p:'中身の薄い枠組みなので、右とも左とも組み合わさる。右派は移民とエリートを、左派は富裕層を敵に置くことが多い。',y:'見捨てられてきた声を、政治に届ける。',b:'反対者を「民衆ではない」とみなし、議会や裁判所を軽んじる。',r:'ルソーの人民主権の急進的な読み。シュミットの友敵論、左派ではラクラウ。'}
+];
+const MIX=[['レーガン政権',['conserv','neolib','neocon'],'伝統的な価値観、市場、反共の軍拡を束ねた。1980年代から続く「右派」の原型。'],['ヴァンス副大統領',['postlib','natcon'],'カトリックに改宗し、ポストリベラルを自認する。一方で、テックライトのティールとも縁が深く、右派の二つの流れの間に立つ。'],['ピノチェト時代のチリ',['author','neolib'],'軍事独裁のもとで市場改革を進めた。経済の自由と政治の自由は、別物だとわかる例。'],['現在の中国',['commu','author','natcon'],'共産主義を掲げる一党支配が、市場と民族の復興を使う。看板の言葉だけでは中身が読めない例。「ナショナル保守」は性格が近いという意味。'],['シンガポール',['pater','neolib','author'],'市場を開きながら、住宅から貯蓄まで国が細かく導く。権威主義と呼ぶ度合いには異論がある。'],['スウェーデン',['socdem','liberal'],'高い税と福祉に、自由貿易と個人の自由を組み合わせる。社会主義国ではない。']];
+const SPLIT=[['テックライト','優秀な人材は歓迎','加速する','防衛技術に前向き','規制緩和と減税'],['ナショナル保守・ポピュリスト','大きく減らす','富豪の支配と失業を警戒','海外の戦争に反対','関税と国内産業'],['ポストリベラル','減らす','家族と人間性を損なうと警戒','おおむね慎重','働く家族を国が支援'],['ネオコン','比較的寛容','軍事の優位のために推進','介入に積極的','市場と自由貿易'],['宗教保守','立場が割れる','生命倫理から警戒','イスラエル支援では積極的','立場が割れる']];
+const VS=[['ネオリベとリバタリアン','競争の仕組みを国家に作らせるか、国家そのものを退けるか。'],['ネオコンとナショナル保守','海外の民主制のために戦うか、自国の利益に絞るか。'],['保守とポストリベラル','個人の自由と小さな政府を残すか、国家の力で共通善を進めるか。'],['ポストリベラルとオルタナ右派','共同体の芯は信仰と徳か、人種か。'],['リベラルと左派','資本主義を直すか、超えるか。'],['社会民主主義と民主社会主義','市場経済を前提に配るか、所有の形まで変えるか。'],['権威主義と全体主義','黙っていれば放っておかれるか、心からの賛同まで求められるか。'],['パターナリズムと権威主義','本人の利益のためか、支配者の利益のためか。境目はあいまいで、前者の名で後者が進むこともある。']];
+const TH=[
+['プラトン','前427–前347','民主制は扇動に流れる。真理を知る者が治めるべきだ。',['pater','author','theoc']],
+['アリストテレス','前384–前322','人は共同体の動物で、政治の目的は「よく生きる」ことにある。',['communit','postlib','conserv']],
+['トマス・アクィナス','1225頃–1274','アリストテレスとキリスト教を結び、自然法と共通善を説いた。カトリックの政治論の土台。',['postlib','theoc']],
+['ホッブズ','1588–1679','国家がなければ万人の闘争になる。安全と引きかえに、権利を主権者へ渡す。',['author','neocon','nrx']],
+['ロック','1632–1704','生命、自由、財産は国家より先にある。政府は同意で作られ、権利を侵せば倒してよい。政教分離も説いた。',['libertarian','liberal','neolib','neocon']],
+['ルソー','1712–1778','私有が不平等を生んだ。人民が自ら法を作り、それに従うときに自由になる。',['demsoc','popul','green','anarch']],
+['アダム・スミス','1723–1790','市場は、利己心からでも全体の利益を生みうる。ただし独占を警戒し、共感を道徳の土台に置いた。',['neolib','conserv']],
+['カント','1724–1804','人を手段としてだけ扱うな。自ら立てた法に従うのが自由だ。諸国の連合による永遠平和も構想した。',['liberal','socdem','green']],
+['バーク','1729–1797','社会は、死者と生者とこれから生まれる者の契約。抽象的な理屈で壊すな。',['conserv','communit']],
+['ヘルダー','1744–1803','民族ごとに固有の言語と文化がある。本人は、民族に優劣をつけることには反対した。',['natcon','christnat']],
+['ヘーゲル','1770–1831','自由は、家族、市民社会、国家という制度の中で実現する。歴史は対立を通じて進む。',['commu','communit','natcon']],
+['ミル','1806–1873','他人に害を与えない限り、個人に干渉するな。結果としての幸福を最大に。',['libertarian','liberal','demsoc']],
+['マルクス','1818–1883','歴史を動かすのは階級の対立。資本主義は自らの矛盾で終わる。',['commu','demsoc','socdem']],
+['ニーチェ','1844–1900','平等の道徳は、弱者の恨みから生まれた。自ら価値を創れ。左派のフーコーにも影響した。',['altright','techright']],
+['シュミット','1888–1985','政治の本質は友と敵の区別。例外状態を決める者が主権者だ。ナチスに協力した法学者。',['fascism','author','postlib','popul']],
+['ハイエク','1899–1992','社会の知識は分散していて、計画では扱えない。市場は設計されずに育った秩序だ。',['neolib','libertarian']],
+['ロールズ','1921–2002','自分の境遇を知らずに選ぶなら、最も不利な人に配慮した社会を選ぶはずだ。',['liberal','socdem']],
+['マッキンタイア／サンデル','1929–2025／1953–','共同体の物語から切り離された個人には、正義も徳も語れない。',['communit','postlib']],
+['ギリガン（ケアの倫理）','1936–','正義を抽象的な原則だけで語ると、世話や関係から生まれる道徳が見えなくなる。',['socdem','communit']]
+];
+const CL=[
+['人は、放っておくと争うのか','争う','強い権力が先に必要だ。','ホッブズ、シュミット','理性で共存できる','権力は、侵さないよう縛るべきだ。','ロック、クロポトキン','権威主義と自由主義が分かれる最初の点。非常時の権限をめぐる議論に、今も現れる。'],
+['財産は誰のものか','働いて得た人のもの','税は最小限でなければならない。','ロック、ノージック','社会が生んだもの','私有は不平等の起点で、分け直してよい。','ルソー、マルクス','ロック自身も「他人にも十分残す限り」という条件をつけた。その条件を重く見るかどうかで、同じロックから左右が分かれる。'],
+['自由とは何か','邪魔されないこと','国家は手を引くほどよい。','ロック、ミル、ハイエク','自らを治められること','教育、所得、参加が要る。','ルソー、カント、ヘーゲル','バーリンが「消極的自由」と「積極的自由」と呼んだ対立。リバタリアンとリベラルの争いの芯にある。'],
+['社会は設計できるか','理性で作り直せる','不合理な伝統は改めるべきだ。','カント、ペイン、マルクス','知恵は慣習に宿る','全体の設計は思い上がりだ。','バーク、ハイエク','保守のバークと市場派のハイエクは、ここで手を結ぶ。革新的なテックライトは、右派とされるのに、左の列に立つ。'],
+['国家は「善い生き方」を決めてよいか','中立であるべき','善は一人ひとりが選ぶ。','カント、ロールズ','共通善へ導くべき','中立という建前が共同体を壊す。','アリストテレス、アクィナス、マッキンタイア','リベラルとポストリベラルの決定的な違い。中絶、同性婚、教育の争いの根にある。'],
+['正しさは世界で一つか','普遍である','人権は国境を越える。','カント、ロック','民族や文化ごとにある','政治は「われわれ」から始まる。','ヘルダー、シュミット','ネオコンとリベラルは、普遍を信じる点では同じ側。武力で広めるかどうかで分かれる。'],
+['本人のために強制してよいか','よくない','愚かな選択をする権利もある。','カント、ミル','よい場合がある','人の判断には限界がある。','プラトン、現代のナッジ論','パターナリズムをめぐる対立。カントは人格の尊重から、ミルは幸福の増進から、別の理由で反対した。'],
+['人は平等か','等しく尊い','生まれや能力で価値は変わらない。','カント、ロック、キリスト教の一部','序列は避けられない','平等は優れた者を縛る。','ニーチェの一解釈、エヴォラ、カーライル','オルタナ右派と新反動主義を、保守から分ける線。なおロックもカントも、奴隷制や人種については今日の平等観に届いていなかった。']
+];
+const WHY=[['いのちと家族','神の定めた命と結婚は、多数決で変えられない。'],['聖なる土地','神が与えた土地は、交渉の材料にできない。'],['終末と使命','歴史の終わりに向けて、いま行動する義務がある。'],['生き残りの不安','少数派になる、迫害される、という恐れが団結を強める。'],['誰が教えを決めるか','教えの最終決定権をめぐる争いが、政治の争いと重なる。'],['国家との一体化','国が信仰を守り、信仰が国を正当化する。']];
+const PEW=[['黒人教会',72,0],['ユダヤ教',66,0],['無神論',82,0],['主流派',41,51],['カトリック',44,49],['福音派',0,70],['末日聖徒',0,73]];
+const TREE=[
+['キリスト教','1世紀〜',[['東方諸教会','5世紀に分かれる。コプト、アルメニアなど'],['東方正教会','1054年が分裂の目安。国ごとに独立した教会',[['コンスタンティノープル','名誉上の首位'],['モスクワ','最大の信者数'],['ウクライナ','2019年に独立を承認']]],['カトリック','ローマ教皇が首位',[['教皇と司教団','社会教説'],['解放の神学','貧しい人の側に立つ'],['伝統主義','聖ピオ十世会など']]],['プロテスタント','1517年〜',[['主流派','聖書を歴史の中で読む'],['福音派','回心と聖書の権威を重んじる'],['黒人教会','奴隷制の下で育つ'],['ペンテコステ・聖霊派','異言や癒やし。NARの母体']]]]],
+['イスラム教','7世紀〜',[['スンニ派','多数派。指導者は共同体が選ぶとした',[['伝統的な法学派とスーフィー','各地の主流'],['ムスリム同胞団','1928年〜。社会と政治の改革'],['サラフィー主義','初期の世代に戻る',[['ワッハーブ派','サウジアラビア建国と結びつく']]]]],['シーア派','指導者はアリーの子孫とした',[['十二イマーム派','イラン、イラク、レバノン',[['法学者の統治','ホメイニ'],['静かな権威','シスターニ']]],['ザイド派','イエメン。フーシ派の母体'],['イスマーイール派','アーガー・ハーンなど']]]]]
+];
+const F=[
+{n:'プロテスタント主流派',t:'s',w:[4],p:'米国では合同メソジスト、福音ルター派、長老派、聖公会など。聖書を大切にしながら、書かれた時代の文脈で読み直す。女性やLGBTQの聖職者を認める教派が多い。',u:[['指導部と聖職者','公民権、難民、気候などで進歩的な声明を出す。ロックの寛容やカントの倫理と相性がよい。'],['礼拝に来る信者','支持政党は共和党寄りがやや多い。指導部との温度差が大きい。'],['離脱した保守派','同性愛をめぐって合同メソジストから数千の教会が離れ、別の教派を作った。']],l:'「譲れない」のは社会正義だが、組織としての動員力は弱い。リベラルの色が強い教団と、共和党支持がやや多い信者が、同じ屋根の下にいる。'},
+{n:'プロテスタント福音派',t:'a',w:[0,1,2,3,5],p:'個人の回心、聖書の権威、伝道を重んじる。教派ではなく横断的な流れで、内部の幅は広い。',u:[['南部バプテストなど保守主流','中絶と家族を最重要に置き、裁判官の人事を重んじて共和党と結びつく。'],['キリスト教シオニズム','イスラエルの再建を預言の成就と見る。中東政策を妥協しにくくする。'],['新使徒的宗教改革（NAR）','現代の使徒と預言者を認める聖霊派の流れ。政治や教育など「七つの山」に影響を及ぼせと説く。'],['再建主義などの改革派右派','聖書の法を社会全体に及ぼそうとする小さな流れ。NARとは神学が違う。'],['福音派左派・若い世代','貧困、人種、環境を重んじる。少数だが、同じ聖書から逆の結論を出す。']],l:'PRRIの2025年の調査では、白人福音派の67%がキリスト教ナショナリズムの「支持者」か「共鳴者」に分類された。白人主流派と白人カトリックは約3分の1。中絶、イスラエル、「キリスト教国が失われる」という不安が重なり、加速している。'},
+{n:'黒人教会',t:'h',w:[3],p:'奴隷制と隔離の中で育った教会。礼拝や聖書観は福音派に近いが、出エジプトの物語を「解放」として読む。',u:[['公民権の伝統','キング牧師に代表される。教会が投票と運動の拠点になった。'],['家族観の保守性','同性婚などでは慎重な信者も多く、民主党の文化的な路線とは距離がある。']],l:'譲れないのは、投票権と人種の平等。72%が民主党寄りで、教義より歴史の経験が政治を決めた例。'},
+{n:'カトリック',t:'s',w:[0,4],p:'教皇を中心とする世界教会。教えの全体は、左右の枠に収まらない。中絶にも死刑にも反対し、労働者と移民を守る。',u:[['社会教説の主流','人の尊厳、連帯、共通善。レオ14世は移民とイラン戦争をめぐり、米政権を批判してきた。'],['解放の神学','中南米で生まれた、貧しい人の側に立つ神学。マルクスの分析を使ったため、教皇庁と緊張した。'],['米国の保守派','中絶を最優先し、共和党と結ぶ。教皇の移民論に反発する人もいる。'],['伝統主義','第2バチカン公会議の改革を拒む。聖ピオ十世会は2026年7月に無許可で司教を立て、教皇庁から離教と宣告された。'],['インテグラリズム','国家は霊的な目的に従うべきだとする。少数だが、ポストリベラル右派の源の一つ。']],l:'「何を最優先の罪とみるか」で割れる。同じ教えから、中絶を選べば右へ、貧困と移民を選べば左へ進む。'},
+{n:'東方正教会',t:'a',w:[1,3,4,5],p:'国や民族ごとの独立した教会が、同じ信仰で結ばれる。教会と国家が調和して働くという、ビザンツ以来の理想を持つ。',u:[['モスクワ総主教庁','ロシア、ウクライナ、ベラルーシを一つの霊的世界とみる「ルースキー・ミール」を説き、戦争を宗教の言葉で支えてきた。'],['コンスタンティノープル総主教庁','2019年にウクライナの教会の独立を認め、モスクワと断絶した。戦争を「聖戦」と呼ぶことを批判する。'],['ウクライナの正教会','独立した教会と、モスクワ系だった教会が並び立つ。どちらに属するかが、国家への忠誠の問題になった。']],l:'教会の管轄をめぐる争いが、そのまま国境の争いになった。キリル総主教は2026年7月の著書でも、戦争を霊的な戦いとして描いている。千人を超える神学者らは、この教えを誤りだと宣言した。'},
+{n:'シーア派',t:'a',w:[2,3,4,5],p:'預言者の後継者はアリーとその子孫だとする。680年のカルバラーでのフサインの殉教が信仰の中心にあり、不正な権力への抵抗と犠牲を尊ぶ。',u:[['法学者の統治（イラン）','お隠れになったイマームに代わり、法学者が国を治める。ホメイニが理論を作り、1979年の革命で国の仕組みになった。'],['静かな権威（イラク）','シスターニ師ら。法学者の役割をもっと限定し、直接の統治には慎重。ただし、選挙や戦争で大きな発言をすることはある。'],['レバノンのヒズボラ','イランの理論を受け入れた武装組織で、政党でもある。'],['イエメンのフーシ派','ザイド派が母体。教義はイランと同じではないが、政治と軍事で近い。']],l:'2026年2月にハメネイ師が殺害され、3月に息子のモジタバ師が後を継いだ。12月には高位の宗教権威の称号を辞退し、「学識ある法学者が治める」という原則との整合が問われている。戦争と殉教の記憶が結びつき、妥協が難しくなっている。'},
+{n:'スンニ派',t:'s',w:[0,4,5],p:'世界のイスラム教徒の大多数。教皇のような中央の権威がなく、法学者は助言者とされる。そのため、誰が正しい解釈を語るかで激しく競う。',u:[['伝統的な法学派とスーフィー','各地の慣習と共存する。国の宗教行政と結びつき、現状維持に働くことが多い。'],['ムスリム同胞団','選挙や社会活動を通じ、イスラムに基づく社会をめざす。湾岸の王制からは脅威とみなされる。'],['サラフィー主義','初期の世代の信仰に戻ろうとする。多くは政治から離れて純化に専念し、一部が選挙へ、さらに一部が武装闘争へ向かった。'],['ジハード主義','アルカイダや「イスラム国」。ごく少数で、主流の学者からは退けられている。']],l:'対立は「スンニ対シーア」だけではない。王制と同胞団、政治に関わる派と関わらない派の争いも大きい。サウジアラビアでは、ワッハーブ派の宗教界と王家の同盟が国を作ったが、近年は王家が宗教界を抑えている。'},
+{n:'ユダヤ教（イスラエル）',t:'a',w:[1,2,3],p:'神との契約、律法、約束の地をめぐる信仰。シオニズムは、もともと世俗的な民族運動として始まった。',u:[['宗教シオニズム','国家の建設を救済の始まりと見る。一部の政党は、ヨルダン川西岸の入植を宗教上の義務とする。'],['超正統派（ハレーディー）','律法の学習を最優先し、兵役の免除を求める。国家そのものには距離を置く流れもある。'],['世俗派・改革派','民主制と宗教の自由を重んじる。米国のユダヤ教徒の多くは民主党寄り。']],l:'入植地は「聖なる土地」、兵役免除は「律法の学習」と結びつき、どちらも妥協が難しい。2022年からの連立では、宗教右派の政党が要職についた。'},
+{n:'ヒンドゥー教とヒンドゥトヴァ',t:'a',w:[1,3,5],p:'ヒンドゥー教は、多様な神々と実践の総称。ヒンドゥトヴァは、1923年にサーヴァルカルが示した政治思想で、信仰そのものとは区別される。',u:[['ヒンドゥトヴァ','インドをヒンドゥーの国とみなす。モディ首相の与党BJPの基盤になっている。'],['多元主義の伝統','ガンディーのように、同じ信仰から宗教の共存を説く流れ。']],l:'アヨーディヤーの寺院のように、聖地の争いが選挙の争点になる。イスラム教徒を外側に置くことで、多数派なのに「脅かされている」という感覚が生まれる。'},
+{n:'日本の宗教と政治',t:'h',w:[0,4],p:'信仰を持つと答える人は少ないが、選挙では組織の力が効く。憲法は、国の側が宗教と結びつくことを禁じている。',u:[['神道政治連盟','神社本庁が母体。憲法改正、男系の皇統の維持、選択的夫婦別姓への反対を候補者に求めてきた。'],['創価学会','日蓮系の仏教団体で、公明党の支持母体。平和主義を掲げる。公明党は自民党との連立を離れ、2026年1月に立憲民主党の議員らと「中道改革連合」を結成した。'],['旧統一教会','反共産主義と家族観を通じて、保守政治家と接点を持った。高額献金の被害を理由とする解散命令が、2026年6月に最高裁で確定した。']],l:'譲れない点は、神道系では皇統と家族、創価学会では平和主義と福祉。教えの広がりより、票と推薦の仕組みで政治と結びついている。'}
+];
+const SRC=[['首相官邸：高市内閣総理大臣 施政方針演説（2026年2月）','https://www.kantei.go.jp/jp/105/statement/2026/0220shiseihoshin.html'],['Fortune：ピーター・ティールと規制','https://fortune.com/2026/07/18/what-is-antichrist-peter-thiel-pope-leo-ai-regulation/'],['a16z：テクノ・オプティミスト宣言','https://a16z.com/the-techno-optimist-manifesto/'],['Foreign Policy：習近平と改革の時代の終わり','https://foreignpolicy.com/2026/07/07/xi-mao-deng-china-history-new-era/'],['American Heritage：アイゼンハワーの中道','https://americanheritage.com/eisenhowers-middle-way'],['Pew Research Center：宗教と支持政党（2023–24年調査）','https://www.pewresearch.org/religion/2025/02/26/religion-partisanship-and-ideology/'],['PRRI：全50州のキリスト教ナショナリズム調査','https://www.prri.org/research/mapping-christian-nationalism-across-the-50-states/'],['Niskanen Center：ポストリベラリズムとその教訓','https://www.niskanencenter.org/a-force-to-reckon-with-on-postliberalism-and-its-lessons/'],['Washington Examiner：What is postliberalism?','https://www.washingtonexaminer.com/in_focus/4363477/what-is-postliberalism/'],['Jacobin：ポストリベラル右派の書評','https://jacobin.com/2026/12/review-gurman-postliberalism-conservatism-far-right'],['Ahram Online：テックライトの政治的想像力','https://english.ahram.org.eg/News/575179.aspx'],['Institut Montaigne：テックライトとキリスト教ナショナリスト','https://institutmontaigne.org/en/expressions/trump-tech-right-and-christian-nationalists-unnatural-coalition'],['Euronews：民主党の進歩派と穏健派','https://euronews.com/2026/08/27/us-democratic-partys-progressives-and-moderates-face-off-in-pre-midterms-civil-war'],['The Spectator：ネオコンをめぐる争い','https://www.spectator.com.au/?p=10924856'],['Religion News Service：七つの山の使命','https://religionnews.com/2025/07/08/what-is-the-seven-mountains-mandate-and-how-is-it-linked-to-political-extremism-in-the-us/'],['CBS News：教皇レオ14世と米政権','https://www.cbsnews.com/news/pope-leo-america-policies-60-minutes'],['米国カトリック司教協議会：聖ピオ十世会','https://www.usccb.org/news/2026/why-sspx-dispute-was-never-really-about-latin-mass-1'],['RUSI：ウクライナの教会と安全保障','https://www.rusi.org/explore-our-research/publications/commentary/moscows-other-front-why-ukraines-churches-are-security-issue'],['Church Times：神学者らの宣言','https://www.churchtimes.co.uk/articles/2022/25-march/news/world/patriarch-kirill-backs-putin-s-denial-of-ukrainian-independence'],['L’Orient Today：モジタバ師の宗教的正統性','https://today.lorientlejour.com/article/1558339/the-islamic-republic-puts-mojtaba-khameneis-religious-legitimacy-to-the-test.html'],['FPRI：スンニ派の中の分断','https://www.fpri.org/article/2009/09/politics-terrorism-and-the-sunni-divide/'],['Clingendael：イスラエルの2026年選挙','https://www.clingendael.org/sites/default/files/2026-07/PB%20Israels%202026%20Elections.pdf'],['Al Jazeera：インドとヒンドゥトヴァ','https://www.aljazeera.com/amp/news/2026/10/8/how-gaza-war-sped-up-indias-shift-towards-israel-under-modi'],['プレジデントオンライン：創価学会と中道改革連合','https://president.jp/articles/-/108139'],['東洋経済オンライン：神道政治連盟の公約書','https://toyokeizai.net/articles/-/667833'],['共同通信（熊本日日新聞）：旧統一教会の解散命令確定','https://kumanichi.com/articles/2005859']];
+
+</script>
+<script>
+// 人物。x = [国, お金, 価値観, 力]（−2が左端、+2が右端）。主に政権や活動の中心だった時期の言動と政策から置いた目安
+const PG=[['us','米国'],['biz','実業家・投資家'],['jp','日本'],['as','中国・アジア'],['eu','欧州・中東・アフリカ・南米']];
+const PEOPLE=[
+['fdr','フランクリン・ローズヴェルト','米大統領 1933–45','us',[-.6,-1.3,-.4,.8],['liberal','socdem'],'大恐慌に、公共事業と社会保障で立ち向かった。','政府が暮らしを支えるのは当然だ、という米国の「リベラル」の意味を作った。一方で日系人を強制収容した。'],
+['ike','アイゼンハワー','米大統領 1953–61','us',[.3,.2,.7,.3],['conserv'],'「中道」を掲げ、財政は引き締めつつ、ニューディールの社会保障は残した。','退任演説で「軍産複合体」の力を警告した。軍人出身の保守が、軍拡に歯止めを求めた分岐点。'],
+['mlk','キング牧師','公民権運動の指導者 1929–68','us',[-1.2,-1.4,-1.1,-1.6],['liberal','demsoc'],'聖書とガンディーの非暴力で、人種隔離と闘った。','晩年はベトナム戦争と貧困を批判し、経済の作り直しまで訴えた。'],
+['nixon','ニクソン','米大統領 1969–74','us',[.5,-.2,.8,1],['conserv','author'],'法と秩序を掲げる一方、環境保護庁を作るなど政府の役割も広げた。','1972年に訪中し、反共の右派が中国と手を結んだ。金とドルの交換も止めた。'],
+['reagan','レーガン','米大統領 1981–89','us',[1,1.7,1.3,.4],['conserv','neolib','neocon'],'減税、規制緩和、反共の軍拡、宗教保守を一つに束ねた。','「政府こそが問題だ」と語り、戦後の大きな政府の流れを逆転させた。'],
+['obama','オバマ','米大統領 2009–17','us',[-1,-.6,-1.2,-.1],['liberal'],'医療保険を広げ、国際協調を重んじた。無人機による攻撃も増やした。','初の黒人大統領。その後の文化をめぐる対立の、一つの起点にもなった。'],
+['sanders','サンダース','米上院議員 1941–','us',[-.5,-1.7,-1.3,-.8],['demsoc','popul'],'民主社会主義者を名乗り、国民皆保険と富裕層への課税を訴える。','2016年の予備選で、「社会主義」という言葉を米国の主流政治に戻した。'],
+['aoc','オカシオ＝コルテス','米下院議員 1989–','us',[-1,-1.7,-1.8,-.8],['demsoc','green'],'気候対策と雇用を結ぶ「グリーン・ニューディール」を掲げる。','2018年に現職の有力議員を予備選で破り、民主党左派の世代交代を示した。'],
+['trump','トランプ','米大統領 2017–21、2025–','us',[1.8,.5,1.1,1.6],['natcon','popul'],'関税、移民の制限、大統領権限の拡大を進める。減税と規制緩和も行う。','共和党を、自由貿易の党から「アメリカ・ファースト」の党へ変えた。'],
+['vance','ヴァンス','米副大統領 1984–','us',[1.6,-.1,1.7,1.3],['postlib','natcon'],'家族と国内産業を重んじ、ポストリベラル右派を自認する。','ティールの支援を受けて政界に入り、テックライトとカトリック右派の両方に足場を持つ。'],
+['shibusawa','渋沢栄一','実業家 1840–1931','biz',[-.4,.6,.5,-.1],['communit'],'『論語と算盤』で、道徳と経済の両立を説いた。','約500の会社に関わりながら財閥を作らず、株式会社の仕組みを日本に広めた。'],
+['matsushita','松下幸之助','パナソニック創業者 1894–1989','biz',[.2,.9,.5,.2],['conserv','neolib'],'企業は「社会の公器」だと考え、のちに「無税国家」も唱えた。','1979年に松下政経塾を開き、与野党に多くの政治家を送り出した。'],
+['koch','チャールズ・コーク','コーク・インダストリーズ 1935–','biz',[-.6,2,-.2,-1.5],['libertarian'],'小さな政府、自由貿易、刑事司法の改革を支援してきた。','研究所と財団の網を作り、リバタリアンの思想を政策に変える仕組みを築いた。'],
+['gates','ビル・ゲイツ','マイクロソフト創業者 1955–','biz',[-1.4,.4,-.9,.1],['liberal'],'国際保健と気候の対策に、巨額の私財を投じる。','大富豪の慈善事業が、国際機関に並ぶ影響力を持つ時代を開いた。'],
+['soros','ジョージ・ソロス','投資家 1930–','biz',[-1.7,-.3,-1.3,-1.4],['liberal'],'哲学者ポパーの「開かれた社会」を掲げ、民主化運動を支援してきた。','市場で富を得ながら、市場の行き過ぎを批判した。各国の右派から標的にされやすい。'],
+['thiel','ピーター・ティール','投資家 1967–','biz',[.9,1.6,.8,1.2],['techright','libertarian'],'規制と世界政府を強く警戒し、キリスト教の終末論で技術を語る。','2009年に「自由と民主制が両立するとは、もう信じていない」と書いた。リバタリアンがテックライトへ向かう節目。'],
+['andreessen','マーク・アンドリーセン','投資家 1971–','biz',[.7,1.8,-.3,.4],['techright'],'2023年の「テクノ・オプティミスト宣言」で、技術の減速を悪とみなした。','民主党支持からトランプ支持へ移り、シリコンバレーの右傾化を象徴した。'],
+['musk','イーロン・マスク','テスラ、スペースX 1971–','biz',[1.1,1.6,.7,.9],['techright','popul'],'規制緩和と政府の縮小を訴え、反「目覚めた」文化を掲げる。','SNSの買収と巨額の献金で、実業家が世論と選挙を直接動かす段階に入った。'],
+['tanzan','石橋湛山','首相 1956–57、言論人','jp',[-1.2,.4,-.4,-1.3],['liberal'],'戦前に植民地の放棄を説いた「小日本主義」の論客。','軍事と領土ではなく、貿易と個人の自由で立つ日本という、もう一つの道を示した。'],
+['yoshida','吉田茂','首相 1946–47、48–54','jp',[-.3,.5,.7,.4],['conserv'],'軽武装と経済の復興を優先し、安全保障は米国に頼った。','戦後日本の基本線を引いた。右からは自立の放棄、左からは対米従属と批判された。'],
+['kakuei','田中角栄','首相 1972–74','jp',[-.2,-.8,.3,.3],['socdem','popul'],'公共事業で、都市の富を地方へ配った。','日中国交正常化を実現した。保守政党が分配を担う、日本型の政治の頂点であり、金権政治の象徴でもある。'],
+['nakasone','中曽根康弘','首相 1982–87','jp',[1.1,1,1.1,.6],['conserv','neolib'],'国鉄、電電公社、専売公社を民営化し、「戦後政治の総決算」を掲げた。','日本に新自由主義の改革を持ち込み、官邸主導の政治の先がけとなった。'],
+['doi','土井たか子','社会党委員長、衆院議長 1928–2014','jp',[-1.4,-1.2,-1.4,-1.2],['socdem'],'護憲と平和、消費税への反対、女性の政治参加を訴えた。','1989年の参院選で自民党を過半数割れに追い込んだ。女性候補の大量当選は転機となった。'],
+['murayama','村山富市','首相 1994–96','jp',[-1.2,-.9,-1,-.6],['socdem'],'社会党から首相になり、自衛隊を合憲と認めた。','戦後50年の談話で、植民地支配と侵略を謝罪した。社会党が独自色を失う節目にもなった。'],
+['koizumi','小泉純一郎','首相 2001–06','jp',[.6,1.5,.2,.5],['neolib','popul'],'郵政民営化を進め、自衛隊をイラクへ派遣した。','「自民党をぶっ壊す」と語り、劇場型の選挙で市場改革への支持を集めた。'],
+['abe','安倍晋三','首相 2006–07、12–20','jp',[1.3,.4,1.3,.8],['conserv','natcon'],'集団的自衛権の行使を認め、金融緩和と財政出動を組み合わせた。','憲法の解釈を変え、「自由で開かれたインド太平洋」で日本の外交を外へ広げた。'],
+['takaichi','高市早苗','首相 2025–','jp',[1.6,-.1,1.6,1],['conserv','natcon'],'防衛力と情報機能の強化、憲法改正、「責任ある積極財政」を掲げる。','価値観と安全保障は右、経済は国の投資を重んじる。小さな政府型の保守との違いがはっきりしている。'],
+['sunwen','孫文','革命家 1866–1925','as',[.6,-.8,-1.2,.5],['socdem','natcon'],'民族、民権、民生の「三民主義」を唱えた。','王朝を倒し、アジアで初期の共和国を開いた。中国と台湾の双方で敬われる。'],
+['mao','毛沢東','中国共産党の指導者 1893–1976','as',[1,-2,-1.9,2],['commu','total'],'農民を主役にした革命で、国と文化を根こそぎ変えようとした。','中華人民共和国を建てた。大躍進と文化大革命は、膨大な犠牲を生んだ。'],
+['zhou','周恩来','中国首相 1949–76','as',[-.3,-1.6,-.9,1.1],['commu'],'革命政権の中で、実務と外交を担った。','平和五原則、米中接近、日中国交正常化に関わった。毛に逆らわなかった責任も問われる。'],
+['deng','鄧小平','中国の最高実力者 1978–90年代','as',[.2,.8,-.3,1.6],['author','neolib'],'市場を取り入れ、政治は共産党の一党支配を保った。','経済の自由と政治の自由を切り離した。1989年の天安門では、武力で運動を抑えた。'],
+['xi','習近平','中国国家主席 2013–','as',[1.6,-.7,1.1,2],['commu','author','natcon'],'党による統制、国家の安全、「中華民族の偉大な復興」を優先する。','任期の制限をなくし、「共同富裕」を掲げた。鄧小平の改革の流れを、党の統制へ引き戻したとされる。'],
+['lky','リー・クアンユー','シンガポール首相 1959–90','as',[.3,1.1,1,1.5],['pater','author','neolib'],'開かれた市場、厳しい法、国が導く住宅と貯蓄を組み合わせた。','欧米型の民主制でなくても豊かになれることを示した。鄧小平も手本の一つにした。言論の制限は批判される。'],
+['gandhi','ガンディー','インド独立の指導者 1869–1948','as',[-.9,-.9,.9,-1.6],['anarch','communit'],'非暴力と、村の自治を理想にした。','武器を使わずに帝国を動かした。伝統を重んじながら国家の力を疑う、右左に収まらない型。'],
+['nehru','ネルー','インド首相 1947–64','as',[-1.1,-1.2,-1.1,-.3],['socdem'],'政教分離、計画経済、非同盟を柱にした。','冷戦のどちらにもつかない「第三の道」を、新しい独立国に示した。'],
+['modi','モディ','インド首相 2014–','as',[1.4,.8,1.7,1.1],['christnat','natcon'],'経済成長と、ヒンドゥー・ナショナリズムを結びつける。','ネルー以来の政教分離の流れを変えた。'],
+['kdj','金大中','韓国大統領 1998–2003','as',[-1.1,.4,-.7,-.9],['liberal'],'軍事政権に抗し、死刑判決を受けながら民主化を求め続けた。','北朝鮮との対話を開いた。同時に、通貨危機への対応で市場改革も進めた。'],
+['lenin','レーニン','ロシア革命の指導者 1870–1924','eu',[-1.3,-2,-1.9,1.9],['commu','author'],'少数の革命家の党が、労働者を導くべきだと考えた。','マルクスの理論を国家にした。一党支配の原型でもある。'],
+['churchill','チャーチル','英首相 1940–45、51–55','eu',[1,.5,1.1,.3],['conserv'],'帝国と議会制の伝統を守り、ナチスとの妥協を拒んだ。','民主制の擁護者と、植民地支配の擁護者という二つの顔を持つ。'],
+['degaulle','ドゴール','仏大統領 1959–69','eu',[1.6,-.3,1,1],['natcon','conserv'],'強い大統領制、独自の核、国家主導の経済を進めた。','NATOの軍事機構を離れ、米国から自立する西側の右派という型を作った。'],
+['palme','パルメ','スウェーデン首相 1969–76、82–86','eu',[-1.5,-1.5,-1.5,-.8],['socdem'],'福祉国家を広げ、大国の戦争を東西の区別なく批判した。','北欧型の社会民主主義の到達点とされる。1986年に暗殺された。'],
+['thatcher','サッチャー','英首相 1979–90','eu',[1,1.9,1.2,.7],['neolib','conserv'],'民営化と労働組合の改革を進めた。「社会などというものはない」と語った。','ハイエクの思想を政策に変え、新自由主義を世界に広めた。'],
+['gorbachev','ゴルバチョフ','ソ連の指導者 1985–91','eu',[-1.4,-.7,-1,-.9],['socdem'],'情報公開と改革を進め、冷戦を終わらせた。','政治の自由を先に進め、ソ連は解体した。経済を先にした鄧小平と、よく対比される。'],
+['mandela','マンデラ','南アフリカ大統領 1994–99','eu',[-1,-.5,-1.1,-1.1],['liberal','socdem'],'人種隔離と闘って27年間投獄され、報復より和解を選んだ。','武装闘争を経て、交渉による体制の転換を成し遂げた。'],
+['khomeini','ホメイニ','イラン最高指導者 1979–89','eu',[1.1,-.4,2,2],['theoc'],'「法学者の統治」を唱え、王制を倒した。','宗教が近代国家の仕組みそのものになった。世界の宗教政治の転機。'],
+['merkel','メルケル','独首相 2005–21','eu',[-1,.4,-.1,-.1],['conserv','liberal'],'合意を重んじ、少しずつ動かす政治を続けた。','保守政党にいながら、脱原発と2015年の難民受け入れを決めた。'],
+['putin','プーチン','ロシア大統領 2000–08、12–','eu',[1.9,.1,1.5,1.9],['author','christnat','natcon'],'国家の統制、伝統的価値、大国の復活を掲げる。','2022年にウクライナへ全面侵攻し、冷戦後の国際秩序を揺るがした。'],
+['milei','ミレイ','アルゼンチン大統領 2023–','eu',[.3,2,.7,-.2],['libertarian','popul'],'無政府資本主義者を名乗り、省庁と支出を大幅に削る。','リバタリアンの思想を掲げて大統領になった、まれな例。']
+].map(a=>({id:'p-'+a[0],n:a[1],y:a[2],g:a[3],x:a[4],i:a[5],s:a[6],k:a[7]}));
+// 思想家の位置と、近い倫理の論理（r結果 d原則 v人柄 c関係）
+const THX=[['プラトン',[0,-.8,.8,1.7],'v'],['アリストテレス',[.2,.1,1,.3],'v'],['トマス・アクィナス',[0,-.3,1.7,.9],'d'],['ホッブズ',[.8,.1,.1,1.9],'r'],['ロック',[-.6,1.2,-.3,-1.4],'d'],['ルソー',[.2,-1.3,-.4,-.5],'v'],['アダム・スミス',[-1,1.2,.3,-.7],'v'],['カント',[-1.6,.1,-.8,-1.2],'d'],['バーク',[.5,.8,1.6,.1],'v'],['ヘルダー',[.5,-.1,.9,-.8],'c'],['ヘーゲル',[.7,-.2,.7,1],'c'],['ミル',[-.8,-.1,-1.4,-1.7],'r'],['マルクス',[-1.5,-2,-1.5,.2],'r'],['シュミット',[1.8,0,.9,2],''],['ハイエク',[-.7,1.9,.4,-1.3],'r'],['ロールズ',[-.8,-1.1,-1,-1],'d'],['マッキンタイア／サンデル',[.2,-.7,.9,.1],'v'],['ギリガン（ケアの倫理）',[-.9,-1.2,-1.3,-.8],'c']];
+
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),C={e:'#ffd84d',w:'#ffa98f',v:'#c9a7ff',p:'#8fd0ff',c:'#ffb3d6',m:'#c9cdd6'};
+const AX=[['国','協調','自国優先','W','N'],['お金','分配','市場','S','M'],['価値観','刷新','伝統','P','T'],['力','自由','秩序','F','O']];
+const by=Object.fromEntries(I.map(o=>[o.id,o]));
+const code=x=>x.map((v,i)=>v===null?'·':(c=>Math.abs(v)>=1?c:c.toLowerCase())(v<0?AX[i][3]:AX[i][4])).join('');
+const chip=k=>`<a href="#${k}" style="background:${C[by[k].g]}">${by[k].n}</a>`;
+$('key').innerHTML=AX.map(a=>`<p><span><b>${a[3]}</b> ${a[1]}</span><b>${a[0]}</b><span>${a[2]} <b>${a[4]}</b></span></p>`).join('');
+$('groups').innerHTML=G.map(g=>`<div class="grp"><h3 style="font-size:24px"><span style="background:${C[g[0]]};color:#1d1530;padding:0 12px;border-radius:10px">${g[1]}</span></h3><p>${g[2]}</p><div class="cards">${I.filter(o=>o.g===g[0]).map(o=>`<article class="card" id="${o.id}"><h3>${o.n}<small>${code(o.x)}</small></h3><p class="one">${o.s}</p><div class="ax">${AX.map((a,i)=>`<span>${a[0]}</span>${o.x[i]===null?'<em>語らない</em>':`<i><b style="left:${50+o.x[i]*22}%"></b></i>`}`).join('')}</div><dl><dt>考え方</dt><dd>${o.p}</dd><dt>支持する人の言い分</dt><dd>${o.y}</dd><dt>批判</dt><dd>${o.b}</dd><dt>哲学の源流</dt><dd>${o.r}</dd></dl></article>`).join('')}</div></div>`).join('');
+$('mixes').innerHTML=MIX.map(m=>`<div><h3>${m[0]}</h3><div class="lay">${m[1].map(k=>`<span style="background:${C[by[k].g]}">${by[k].n}</span>`).join('')}</div><p>${m[2]}</p></div>`).join('');
+$('split').innerHTML=SPLIT.map(r=>`<tr><th>${r[0]}</th>${['移民','技術とAI','対外軍事','経済'].map((l,i)=>`<td data-l="${l}">${r[i+1]}</td>`).join('')}</tr>`).join('');
+$('vs').innerHTML=VS.map(r=>`<tr><th>${r[0]}</th><td data-l="問い">${r[1]}</td></tr>`).join('');
+$('think').innerHTML=TH.map(t=>`<div><h3>${t[0]}<small>${t[1]}</small></h3><p>${t[2]}</p><div class="chips">${t[3].map(chip).join('')}</div></div>`).join('');
+$('cls').innerHTML=CL.map(c=>`<div class="cl"><h3>${c[0]}</h3><div class="two"><div><b>${c[1]}</b>${c[2]}<small>${c[3]}</small></div><div><b>${c[4]}</b>${c[5]}<small>${c[6]}</small></div></div><p>${c[7]}</p></div>`).join('');
+$('why').innerHTML=WHY.map(w=>`<div><b>${w[0]}</b>${w[1]}</div>`).join('');
+$('pew').innerHTML=PEW.map(p=>`<div><span>${p[0]}</span><span class="bk">${p[1]?`<i style="right:50%;width:${p[1]/2}%;background:#8fd0ff;border-radius:6px 0 0 6px">${p[1]}</i>`:''}${p[2]?`<i style="left:50%;width:${p[2]/2}%;background:#ffa98f;text-align:right;border-radius:0 6px 6px 0">${p[2]}</i>`:''}</span></div>`).join('');
+const li=n=>`<li><b>${n[0]}</b><small>${n[1]||''}</small>${n[2]?`<ul>${n[2].map(li).join('')}</ul>`:''}</li>`;$('trees').innerHTML=TREE.map(t=>`<ul class="tree">${li(t)}</ul>`).join('');
+const T={a:['加速している','#ff9d8a'],h:['譲れない一線がある','#ffd84d'],s:['内部で割れている','#c9a7ff']};
+$('faiths').innerHTML=F.map(f=>`<article class="f"><div><h3>${f.n}</h3><span class="tagx" style="background:${T[f.t][1]}">${T[f.t][0]}</span><div class="rt">${WHY.map((w,i)=>`<span class="${f.w.includes(i)?'on':''}">${w[0]}</span>`).join('')}</div></div><div><p>${f.p}</p><div class="sub">${f.u.map(u=>`<div><b>${u[0]}</b>${u[1]}</div>`).join('')}</div><p><strong>政治との結びつき　</strong>${f.l}</p></div></article>`).join('');
+$('srcs').innerHTML=SRC.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+// 地図
+const V=[['お金と価値観',1,2],['国とお金',0,1],['価値観と力',2,3],['お金と力',1,3]];let cur=0;const map=$('map');
+function place(map,L,a,b,color){const w=map.clientWidth,h=map.clientHeight;
+map.innerHTML=`<span style="left:4px;top:calc(50% + 4px)">← ${AX[a][1]}</span><span style="right:4px;top:calc(50% + 4px)">${AX[a][2]} →</span><span style="left:50%;top:6px;transform:translateX(-50%)">↑ ${AX[b][2]}</span><span style="left:50%;bottom:6px;transform:translateX(-50%)">↓ ${AX[b][1]}</span>`+L.map(o=>`<a href="#${o.id}" style="background:${color(o)}">${o.sh||o.n}</a>`).join('');
+const E=[...map.querySelectorAll('a')],P=E.map((e,i)=>({e,w:e.offsetWidth+6,h:e.offsetHeight+5,x:w/2+L[i].x[a]*w*.2,y:h/2-L[i].x[b]*h*.2,X:w/2+L[i].x[a]*w*.2,sx:Math.sign(L[i].x[a]),sy:-Math.sign(L[i].x[b])}));
+const ob=[{x:40,y:h/2+14,w:92,h:26},{x:w-46,y:h/2+14,w:104,h:26}];
+for(let k=0;k<900;k++){for(let i=0;i<P.length;i++){const p=P[i];for(let j=i+1;j<P.length;j++){const q=P[j],ox=(p.w+q.w)/2-Math.abs(p.x-q.x),oy=(p.h+q.h)/2-Math.abs(p.y-q.y);if(ox>0&&oy>0){if(k>250&&k%3===0){const d=Math.min(ox/2,8)*(p.x<=q.x?-1:1);p.x+=d;q.x-=d}else{const d=oy/2*(p.y<=q.y?-1:1);p.y+=d;q.y-=d}}}
+for(const q of ob){const ox=(p.w+q.w)/2-Math.abs(p.x-q.x),oy=(p.h+q.h)/2-Math.abs(p.y-q.y);if(ox>0&&oy>0)p.y+=p.y<q.y?-oy:oy}
+// 横のずれは40pxまで。どちらの軸でも、中央線の反対側へは行かせない
+p.x=Math.max(p.X-40,Math.min(p.X+40,p.x));if(p.sx)p.x=p.sx>0?Math.max(w/2+4,p.x):Math.min(w/2-4,p.x);p.x=Math.max(p.w/2+3,Math.min(w-p.w/2-3,p.x));p.y=Math.max(42,Math.min(h-42,p.y));if(p.sy)p.y=p.sy>0?Math.max(h/2+15,p.y):Math.min(h/2-15,p.y)}}
+P.forEach(p=>{p.e.style.left=p.x+'px';p.e.style.top=p.y+'px'});}
+function draw(){const [,a,b]=V[cur],L=I.filter(o=>o.x[a]!==null&&o.x[b]!==null);place(map,L,a,b,o=>C[o.g]);const M=I.filter(o=>!L.includes(o));$('mute').textContent=M.length?'この2つの軸の両方には答えを持たない言葉：'+M.map(o=>o.n).join('、'):'';
+$('seg').querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',i===cur))}
+$('seg').innerHTML=V.map((v,i)=>`<button id="v${i}">${v[0]}</button>`).join('');$('seg').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.id[1];draw()}};
+// 人物の地図
+let pg='us',pv=0;const pm=$('pm'),PC={us:'#8fd0ff',biz:'#ffb3d6',jp:'#ffd84d',as:'#ffa98f',eu:'#c9a7ff'};
+const short=o=>o.n.replace(/^(フランクリン|チャールズ|ジョージ|ピーター|マーク|イーロン|ビル)・/,'');
+function drawP(){const L=PEOPLE.filter(o=>o.g===pg).map(o=>({...o,sh:short(o)}));place(pm,L,V[pv][1],V[pv][2],o=>PC[o.g]);
+$('pg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===pg));$('pv').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===pv))}
+function cardsP(){$('pc').innerHTML=PEOPLE.map(o=>`<article class="card" id="${o.id}"${o.g===pg?'':' hidden'}><h3>${o.n}<small>${code(o.x)}</small></h3><p class="yr">${o.y}</p><div class="ax">${AX.map((a,i)=>`<span>${a[0]}</span><i><b style="left:${50+o.x[i]*22}%"></b></i>`).join('')}</div><dl><dt>立場</dt><dd>${o.s}</dd><dt>転換点としての意味</dt><dd>${o.k}</dd></dl><div class="chips">${o.i.map(chip).join('')}</div></article>`).join('')}
+$('pg').innerHTML=PG.map(g=>`<button id="g-${g[0]}" data-g="${g[0]}">${g[1]}</button>`).join('');$('pv').innerHTML=V.map((v,i)=>`<button id="pv${i}">${v[0]}</button>`).join('');
+$('pg').onclick=e=>{const b=e.target.closest('button');if(b){pg=b.dataset.g;cardsP();drawP()}};$('pv').onclick=e=>{const b=e.target.closest('button');if(b){pv=+b.id[2];drawP()}};cardsP();
+const go=()=>{const o=PEOPLE.find(o=>'#'+o.id===location.hash);if(o){pg=o.g;cardsP();drawP();$(o.id).scrollIntoView()}};addEventListener('hashchange',go);go();
+addEventListener('claude:export',()=>document.querySelectorAll('#pc [hidden]').forEach(x=>x.hidden=false));
+const roP=new ResizeObserver(drawP);roP.observe(pm);
+const roMap=new ResizeObserver(draw);roMap.observe(map);document.fonts&&document.fonts.ready.then(()=>{draw();drawP()});
+}
+</script>
+</body>
+</html>
